@@ -1,3 +1,4 @@
+import { events } from './events.mjs';
 import { contact, json, error } from './contact.mjs';
 
 // Free-first: there is no credential exchange, checkout, or verified paid identity.
@@ -9,6 +10,7 @@ export function api(request, env, url) {
   const post = method === 'POST';
   const denied = allowed => error('method_not_allowed', 405, { Allow: allowed });
   switch (path) {
+    case '/api/_site/events': return post ? events(request,env) : denied('POST');
     case '/api/_site/contact': return post ? contact(request, env.DB, env.SHIPSITE_ENVIRONMENT) : denied('POST');
     case '/api/auth/config': return get ? json({ google_connected:false, sign_in_ready:false }) : denied('GET');
     case '/api/auth/google/start':

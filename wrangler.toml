@@ -70,3 +70,13 @@ crons = ["17 3 * * *"]
 
 [env.production.triggers]
 crons = ["17 3 * * *"]
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "shipsite-prj-89539e69-204-remotionvideo-preview"
+database_id = "68083484-435d-4097-924f-cc042d986215"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "shipsite-prj-89539e69-204-remotionvideo-production"
+database_id = "a48f3324-db95-4da0-9e08-c4f1e12025da"

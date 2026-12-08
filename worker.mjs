@@ -111,11 +111,12 @@ export function cacheControlFor(pathname, status) {
 }
 
 import { api } from './backend/routes.mjs';
+import { purgeEvents } from './backend/events.mjs';
 import { purge } from './backend/contact.mjs';
 
 export default {
   async scheduled(_event, env) {
-    if (env.DB) await purge(env.DB);
+    if (env.DB) await Promise.all([purge(env.DB),purgeEvents(env.DB)]);
   },
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);

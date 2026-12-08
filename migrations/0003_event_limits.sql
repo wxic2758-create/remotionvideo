@@ -1,0 +1,2 @@
+ALTER TABLE shipsite_events ADD COLUMN sid TEXT NOT NULL DEFAULT '';
+CREATE TABLE event_limits (source TEXT PRIMARY KEY, minute INTEGER NOT NULL, count INTEGER NOT NULL);
