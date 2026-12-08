@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-07T17:59:12.259Z",
+  "assets": {
+    "/images/earthrise.jpg": {
+      "path": "/images/earthrise.jpg",
+      "width": 1880,
+      "height": 1058,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Earth appears above the curved, cratered lunar horizon against a black star field.",
+      "subjectTags": [
+        "earth",
+        "moon",
+        "lunar-horizon",
+        "space",
+        "stars"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 92,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T17:59:12.259Z",
+      "sourceEtag": "cef8f0e31b0eb34f1448edf847902856"
+    },
+    "/images/phone-playback.jpg": {
+      "path": "/images/phone-playback.jpg",
+      "width": 979,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A person holds a phone showing a video of a silhouetted figure while seated beside a train window.",
+      "subjectTags": [
+        "phone",
+        "video",
+        "viewer",
+        "train",
+        "window"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T17:59:12.259Z",
+      "sourceEtag": "cf76d7d48d67c2c4a183569bd12d8661"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-07T17:59:12.259Z"
+  }
+}
