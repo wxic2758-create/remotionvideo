@@ -6,400 +6,219 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Remotionvideo — Free Short Video Maker",
-    "description": "Make a free short video with Remotionvideo: replace a photo and title, preview the animation and download it in your browser.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Video tool",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "8cdfff38c69a47c18c265548e5d179323ca6e186cef75a717855f4a8e30b514b",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:d84fb7844aa3feb42bf5773275fb30977ec0bb2f7f2fc61516ad68b6f223c958",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-07"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy | Remotionvideo",
-    "description": "How Remotionvideo handles your files, account information and usage counts.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "24016b6734dca90ae0350d7821e0ff06d1e8a97503bcab71f88f4de72c539087",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:439c41fac53c9343c09fd481697a41eb11ad51eb519cc8991e41149e044fdb41",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-07"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing | Remotionvideo",
-    "description": "Compare Remotionvideo plans for short photo animations.",
-    "index": false,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing | Remotionvideo",
-    "routeArchetype": "pricing",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "87af3a4b705a6f3c36cd7c08cb118c635f51ca34c69ee167c6fcaad862d08d50",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:bbb671ecb77b3967ee33c494ea5f09bbdd3edc8882a590ff7baca03d826d1d72",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-07"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms | Remotionvideo",
-    "description": "Terms for using Remotionvideo and your own media.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms | Remotionvideo",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "bee25d69887911b3c5f3fe4d40e75d1c4d24f88e2507e943ddf01e019e6504d0",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:ad31bdb795773a7f17bd77de8fbec235529a12a7dd5302bcc14f9982794d94ed",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-07"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact | Remotionvideo",
-    "description": "Contact Remotionvideo about an export, a plan or your privacy.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact | Remotionvideo",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "8dc9f97fd3f4a3eed0392d2b50ad14af0d2a01c40cef557fb5925f2a37101e5a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:749cc737714f0d10e788e4f9669a1c5a5b8920e797f6c1c341ed4facb0a2bc05",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-07"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Remotionvideo — Free Short Video Maker",
+      "description": "Make a free short video with Remotionvideo: replace a photo and title, preview the animation and download it in your browser.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Video tool",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "8cdfff38c69a47c18c265548e5d179323ca6e186cef75a717855f4a8e30b514b",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:d84fb7844aa3feb42bf5773275fb30977ec0bb2f7f2fc61516ad68b6f223c958",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy | Remotionvideo",
+      "description": "How Remotionvideo handles your files, account information and usage counts.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "24016b6734dca90ae0350d7821e0ff06d1e8a97503bcab71f88f4de72c539087",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:439c41fac53c9343c09fd481697a41eb11ad51eb519cc8991e41149e044fdb41",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing | Remotionvideo",
+      "description": "Compare Remotionvideo plans for short photo animations.",
+      "index": false,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing | Remotionvideo",
+      "routeArchetype": "pricing",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "87af3a4b705a6f3c36cd7c08cb118c635f51ca34c69ee167c6fcaad862d08d50",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:bbb671ecb77b3967ee33c494ea5f09bbdd3edc8882a590ff7baca03d826d1d72",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms | Remotionvideo",
+      "description": "Terms for using Remotionvideo and your own media.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms | Remotionvideo",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "bee25d69887911b3c5f3fe4d40e75d1c4d24f88e2507e943ddf01e019e6504d0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:ad31bdb795773a7f17bd77de8fbec235529a12a7dd5302bcc14f9982794d94ed",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact | Remotionvideo",
+      "description": "Contact Remotionvideo about an export, a plan or your privacy.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact | Remotionvideo",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8dc9f97fd3f4a3eed0392d2b50ad14af0d2a01c40cef557fb5925f2a37101e5a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:749cc737714f0d10e788e4f9669a1c5a5b8920e797f6c1c341ed4facb0a2bc05",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    }
+  ],
   "nav": [
-  {
-    "label": "Video tool",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Video tool",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#87d4e5",
-  "surface": "#f2fafa",
-  "text": "#102f37",
-  "accent": "#005d56",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "responsive",
-  "motionMotifs": [],
-  "typeScale": 1.33,
-  "headingWeight": 650,
-  "headingCase": "none",
-  "contentMeasure": 80,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#87d4e5",
     "surface": "#f2fafa",
     "text": "#102f37",
     "accent": "#005d56",
-    "secondary": "#c8eaee",
-    "gradient": {
-      "angle": 165,
-      "from": "#77c6d4",
-      "to": "#5fb0ba"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [],
+    "typeScale": 1.33,
+    "headingWeight": 650,
+    "headingCase": "none",
+    "contentMeasure": 80,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#87d4e5",
+      "surface": "#f2fafa",
+      "text": "#102f37",
+      "accent": "#005d56",
+      "secondary": "#c8eaee",
+      "gradient": {
+        "angle": 165,
+        "from": "#77c6d4",
+        "to": "#5fb0ba"
+      },
+      "font": "'Public Sans', Arial, sans-serif",
+      "headingFont": "'Epilogue', Arial, sans-serif"
     },
-    "font": "'Public Sans', Arial, sans-serif",
-    "headingFont": "'Epilogue', Arial, sans-serif"
-  },
-  "variantDefaults": {},
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 0.8,
-      "group": 1,
-      "section": 1.2
+    "variantDefaults": {},
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.8,
+        "group": 1,
+        "section": 1.2
+      },
+      "headingTracking": "-0.05em",
+      "textureOpacity": 0
     },
-    "headingTracking": "-0.05em",
-    "textureOpacity": 0
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Remotionvideo: Make a short video",
+      "lede": "Make a free portrait video without installing a project."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Remotionvideo: Make a short video",
-    "lede": "Make a free portrait video without installing a project."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
   "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
-      },
-      {
-        "type": "group",
-        "children": [
-          {
-            "type": "hero"
-          },
-          {
-            "type": "tool",
-            "variant": "宽素材上的竖取景窗，标题立即同步",
-            "capability": "portrait-clip"
-          }
-        ]
-      },
-      {
-        "type": "steps",
-        "source": "tool"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "prose",
-            "source": "export-help",
-            "span": 8
-          },
-          {
-            "type": "media",
-            "source": "export-help",
-            "span": 4
-          }
-        ]
-      },
-      {
-        "type": "media",
-        "source": "sample-credits"
-      },
-      {
-        "type": "prose",
-        "source": "scope"
-      },
-      {
-        "type": "faq"
-      },
-      {
-        "type": "actions",
-        "source": "closing"
-      },
-      {
-        "type": "footer"
-      }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "cards",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "prose",
-          "source": "trust"
-        },
-        {
-          "type": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "actions",
-          "variant": "working message form data-shipsite-contact and sent status"
-        },
-        {
-          "type": "prose",
-          "source": "help"
-        },
-        {
-          "type": "prose",
-          "source": "limits"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "files"
-        },
-        {
-          "type": "prose",
-          "source": "usage"
-        },
-        {
-          "type": "prose",
-          "source": "account"
-        },
-        {
-          "type": "prose",
-          "source": "requests"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "use"
-        },
-        {
-          "type": "prose",
-          "source": "service"
-        },
-        {
-          "type": "prose",
-          "source": "reports"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
     "root": {
       "type": "shell",
       "children": [
@@ -458,196 +277,397 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "trust"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "working message form data-shipsite-contact and sent status"
+          },
+          {
+            "type": "prose",
+            "source": "help"
+          },
+          {
+            "type": "prose",
+            "source": "limits"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "files"
+          },
+          {
+            "type": "prose",
+            "source": "usage"
+          },
+          {
+            "type": "prose",
+            "source": "account"
+          },
+          {
+            "type": "prose",
+            "source": "requests"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "use"
+          },
+          {
+            "type": "prose",
+            "source": "service"
+          },
+          {
+            "type": "prose",
+            "source": "reports"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "tool",
+                "variant": "宽素材上的竖取景窗，标题立即同步",
+                "capability": "portrait-clip"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "tool"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "export-help",
+                "span": 8
+              },
+              {
+                "type": "media",
+                "source": "export-help",
+                "span": 4
+              }
+            ]
+          },
+          {
+            "type": "media",
+            "source": "sample-credits"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "actions",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "portrait-clip",
-    "title": "Make my video",
-    "jtbd": "Animate the selected photo and title into a silent six-second 720×1280 clip at 24 fps, using the same canvas drawing function for scrubbable preview and export.",
-    "inputs": [
-      {
-        "id": "photo",
-        "kind": "file",
-        "label": "Replace photo",
-        "required": true,
-        "typical": {
-          "kind": "photo",
-          "profile": "Camera JPEG from a phone, typically 2–8 MB"
-        }
-      },
-      {
-        "id": "title",
-        "kind": "text",
-        "label": "Video title"
-      }
-    ],
-    "output": {
-      "label": "Your video",
-      "description": "Playable local MP4 or WebM, chosen by encoder support; the download extension follows the container. Snapshot edits at export start; encode with Mediabunny or record six complete seconds of canvas, wi"
-    },
-    "acceptance": [
-      {
-        "id": "photo-to-clip",
-        "given": {
-          "title": "The morning crossing"
+    {
+      "id": "portrait-clip",
+      "title": "Make my video",
+      "jtbd": "Animate the selected photo and title into a silent six-second 720×1280 clip at 24 fps, using the same canvas drawing function for scrubbable preview and export.",
+      "inputs": [
+        {
+          "id": "photo",
+          "kind": "file",
+          "label": "Replace photo",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "Camera JPEG from a phone, typically 2–8 MB"
+          }
         },
-        "expect": [],
-        "actions": [
-          {
-            "do": "click",
-            "target": "Play"
+        {
+          "id": "title",
+          "kind": "text",
+          "label": "Video title"
+        }
+      ],
+      "output": {
+        "label": "Your video",
+        "description": "Playable local MP4 or WebM, chosen by encoder support; the download extension follows the container. Snapshot edits at export start; encode with Mediabunny or record six complete seconds of canvas, wi"
+      },
+      "acceptance": [
+        {
+          "id": "photo-to-clip",
+          "given": {
+            "title": "The morning crossing"
           },
-          {
-            "do": "assert-text",
-            "target": "[data-play]",
-            "contains": "Pause"
-          },
-          {
-            "do": "click",
-            "target": "Pause"
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-tool-output]",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "download",
-            "target": "Save video",
-            "minBytes": 1000,
-            "type": "video",
-            "minSeconds": 5.9
-          }
-        ],
-        "files": {
-          "photo": {
-            "name": "test.png",
-            "mimeType": "image/png",
-            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aOmQAAAAASUVORK5CYII="
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Play"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-play]",
+              "contains": "Pause"
+            },
+            {
+              "do": "click",
+              "target": "Pause"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-output]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "download",
+              "target": "Save video",
+              "minBytes": 1000,
+              "type": "video",
+              "minSeconds": 5.9
+            }
+          ],
+          "files": {
+            "photo": {
+              "name": "test.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aOmQAAAAASUVORK5CYII="
+            }
           }
         }
-      }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Photos, titles and videos stay on your device."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform"
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Photos, titles and videos stay on your device."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "ac51f4f34f466991fbbfbb9af6b3dc07b79fc6ae0dc75aeca0e36ec9babcdbb3",
   "assetPlan": [
-  {
-    "path": "/images/earthrise.jpg",
-    "subject": "Earth above the lunar horizon",
-    "purpose": "",
-    "alt": "Earth rising above the grey lunar horizon",
-    "source": "https://images.pexels.com/photos/33047944/pexels-photo-33047944.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/earthrise-from-the-moon-captivating-space-view-33047944/",
-    "license": "pexels-license",
-    "attribution": "Zelch Csaba via Pexels",
-    "kind": "factual",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": ""
-  },
-  {
-    "path": "/images/phone-playback.jpg",
-    "subject": "Someone watching a video on a phone",
-    "purpose": "",
-    "alt": "A viewer holding a phone to watch a video",
-    "source": "https://images.pexels.com/photos/38274163/pexels-photo-38274163.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/traveling-by-train-with-scenic-phone-display-38274163/",
-    "license": "pexels-license",
-    "attribution": "GURYAN via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "scope",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": ""
-  },
-  {
-    "path": "/images/entities/animation-scenes.svg",
-    "subject": "Animation scenes",
-    "purpose": "",
-    "alt": "Animation scenes",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Animation scenes",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/earthrise.jpg",
+      "subject": "Earth above the lunar horizon",
+      "purpose": "",
+      "alt": "Earth rising above the grey lunar horizon",
+      "source": "https://images.pexels.com/photos/33047944/pexels-photo-33047944.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/earthrise-from-the-moon-captivating-space-view-33047944/",
+      "license": "pexels-license",
+      "attribution": "Zelch Csaba via Pexels",
+      "kind": "factual",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/phone-playback.jpg",
+      "subject": "Someone watching a video on a phone",
+      "purpose": "",
+      "alt": "A viewer holding a phone to watch a video",
+      "source": "https://images.pexels.com/photos/38274163/pexels-photo-38274163.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/traveling-by-train-with-scenic-phone-display-38274163/",
+      "license": "pexels-license",
+      "attribution": "GURYAN via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "scope",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/entities/animation-scenes.svg",
+      "subject": "Animation scenes",
+      "purpose": "",
+      "alt": "Animation scenes",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Animation scenes",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#87D4E5;--surface:#F2FAFA;--text:#102F37;--accent:#005D56;--secondary:#C8EAEE;--gutter:clamp(16px,4vw,64px);--measure:80ch}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:18px/1.55 'Public Sans',Arial,sans-serif}.container{width:min(1200px,calc(100% - 2 * var(--gutter)));margin-inline:auto}h1,h2,h3,.lead{text-wrap:balance}h1,h2,h3{font-family:'Epilogue',Arial,sans-serif;line-height:1.05}h1{font-size:clamp(40px,5vw,72px);letter-spacing:-.05em}h2{font-size:40px}h3{font-size:24px}p,li{max-width:80ch;text-wrap:pretty}small,label{font-size:15px}button,input,select,textarea{font:inherit;color:inherit}button,.button{border-radius:6px;padding:10px 20px;min-height:44px;cursor:pointer}button.primary,.button.primary{background:var(--accent);color:white;border:0}button.primary:hover{background:#004B46}button.primary:active{background:#003C38;transform:translateY(2px)}button[aria-disabled=true],button:disabled{background:#BED6D5;color:#314C50}a{color:inherit;text-underline-offset:.18em}:focus-visible{outline:3px solid #102F37;outline-offset:3px}input,select,textarea,.drop{border:2px solid #53737A;border-radius:6px;background:var(--surface)}.drop.drag-over{border:4px solid var(--accent);background:var(--secondary)}section+section{margin-block-start:64px}.tool{background:var(--surface);border-radius:16px;padding:clamp(16px,3vw,40px)}.reading{max-width:var(--measure);margin-inline:auto}@keyframes arrive{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}[data-state=success] .result{animation:arrive .16s ease-out}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "portrait-clip"
+    "executableCapabilityIds": [
+      "portrait-clip"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700&display=swap"],
   "ogImage": "/images/earthrise.jpg",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Video tool",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Help and policies",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Video tool",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Help and policies",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Remotionvideo is independent of Remotion.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
     ]
   }
-],
-  "footerNote": "Remotionvideo is independent of Remotion."
 }
