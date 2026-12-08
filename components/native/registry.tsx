@@ -30,4 +30,41 @@ export type NativeRouteProps = {
   config: SiteConfig;
 };
 
-export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {};
+import Contact from './Contact';
+import Maker from './Maker';
+
+function Policy({ content, config, route }: NativeRouteProps) {
+  return <main className="container reading"><a href="/">{config.brandName}</a>
+    <h1>{content.h1}</h1><p>{renderCopy(content.heroText)}</p>
+    {route.path === '/' && <Maker />}
+    {content.sections.map(section => <section id={section.id} key={section.id}>
+      <h2>{section.title}</h2><p>{renderCopy(section.body)}</p>
+      {section.items?.map(item => <div key={item.title}><h3>{item.title}</h3><p>{renderCopy(item.body)}</p></div>)}
+      {section.table && <table><caption>{section.table.caption}</caption><thead><tr>{section.table.columns.map(col => <th key={col} scope="col">{col}</th>)}</tr></thead><tbody>{section.table.rows.map(row => <tr key={row.cells[0]}>{row.cells.map((cell,i) => <td key={i}>{cell}</td>)}</tr>)}</tbody></table>}
+    </section>)}
+    {content.faq?.map(f => <details key={f.question}><summary>{f.question}</summary><p>{f.answer}</p></details>)}
+    {content.ctas.map(cta => <a key={cta.label} href={cta.href}>{cta.label}</a>)}
+  </main>;
+}
+
+export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
+  "/": Policy,
+   '/contact/': Contact, '/privacy/': Policy, '/pricing/': Policy, '/terms/': Policy };
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
+}

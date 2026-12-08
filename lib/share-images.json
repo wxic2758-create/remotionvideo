@@ -1,1 +1,8 @@
-{}
+{
+  "/images/earthrise.jpg": {
+    "src": "/images/derived/share/earthrise.0e79a132.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "0e79a132f0e6b037a4da5b360045368946d77b008b82059d3dff409236abd5bf"
+  }
+}
