@@ -32,4 +32,17 @@ export type NativeRouteProps = {
 
 import Contact from './Contact';
 
-export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = { '/contact/': Contact };
+function Policy({ content, config }: NativeRouteProps) {
+  return <main className="container reading"><a href="/">{config.brandName}</a>
+    <h1>{content.h1}</h1><p>{content.heroText}</p>
+    {content.sections.map(section => <section id={section.id} key={section.id}>
+      <h2>{section.title}</h2><p>{section.body}</p>
+      {section.items?.map(item => <div key={item.title}><h3>{item.title}</h3><p>{item.body}</p></div>)}
+      {section.table && <table><caption>{section.table.caption}</caption><thead><tr>{section.table.columns.map(col => <th key={col} scope="col">{col}</th>)}</tr></thead><tbody>{section.table.rows.map(row => <tr key={row.cells[0]}>{row.cells.map((cell,i) => <td key={i}>{cell}</td>)}</tr>)}</tbody></table>}
+    </section>)}
+    {content.faq?.map(f => <details key={f.question}><summary>{f.question}</summary><p>{f.answer}</p></details>)}
+    {content.ctas.map(cta => <a key={cta.label} href={cta.href}>{cta.label}</a>)}
+  </main>;
+}
+
+export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = { '/contact/': Contact, '/privacy/': Policy, '/pricing/': Policy, '/terms/': Policy };
