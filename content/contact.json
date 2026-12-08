@@ -1,0 +1,42 @@
+{
+  "title": "Contact | Remotionvideo",
+  "description": "Contact Remotionvideo about an export, a plan or your privacy.",
+  "h1": "Contact",
+  "heroText": "Write to us using the message form on this page.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "help",
+      "title": "What to include",
+      "body": "Tell us what you need help with so we can investigate.",
+      "items": [
+        {
+          "title": "A video result",
+          "body": "Describe the photo and title you used, what happened and the result you expected. Include your browser and device if relevant."
+        },
+        {
+          "title": "Plans and billing",
+          "body": "For a subscription or billing question, include the account email and relevant transaction details, but never your full card number."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Describe the information involved and the request you want us to handle."
+        },
+        {
+          "title": "Feature ideas",
+          "body": "Tell us what you wanted to make and what was missing."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What we cannot do",
+      "body": "We cannot edit imported projects or resolve issues with another company's service. Return to the [video tool](/) to make a clip."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Remotionvideo"
+  }
+}
