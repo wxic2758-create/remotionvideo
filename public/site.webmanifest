@@ -1,0 +1,16 @@
+{
+  "name": "Remotionvideo",
+  "short_name": "Remotionvideo",
+  "description": "Make, preview and download a short photo video in your browser.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#87d4e5",
+  "theme_color": "#87d4e5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

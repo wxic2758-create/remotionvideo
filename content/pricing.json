@@ -1,0 +1,83 @@
+{
+  "title": "Pricing | Remotionvideo",
+  "description": "Compare Remotionvideo plans for short photo animations.",
+  "h1": "Remotionvideo pricing",
+  "heroText": "Make a video for free. Paid plans are coming soon.",
+  "ctas": [
+    {
+      "label": "Make a free video",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose your plan",
+      "body": "Monthly or yearly billing; monthly is shown first.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Make and download a complete short video on your device. One portrait photo animation with your own photo and title."
+        },
+        {
+          "title": "Pro — Recommended",
+          "body": "Give your video a fresh look. $20 per month, or $16.67 per month billed $200 yearly; save 17%. Three animation scenes."
+        },
+        {
+          "title": "Studio",
+          "body": "Find the right look for more projects. $25 per month, or $20.83 per month billed $250 yearly; save 17%. Six animation scenes."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare plans",
+      "body": "Choose the range of styles that fits your work.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Feature",
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Animation scenes",
+              "1",
+              "3",
+              "6"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Checkout",
+      "body": "Secure checkout. Cancel anytime."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When am I billed?",
+      "answer": "Subscriptions renew each month or year according to the billing period you choose. Checkout shows any applicable tax."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Cancel your subscription before renewal. Your paid access continues until the end of the paid period, then returns to Free."
+    },
+    {
+      "question": "Can I request a refund?",
+      "answer": "Contact us through the [message form](/contact/) with your purchase details to request a refund."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Remotionvideo pricing",
+    "url": "https://site.example/pricing/"
+  }
+}

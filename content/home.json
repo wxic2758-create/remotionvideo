@@ -1,0 +1,161 @@
+{
+  "title": "Remotionvideo — Free Short Video Maker",
+  "description": "Make a free short video with Remotionvideo: replace a photo and title, preview the animation and download it in your browser.",
+  "h1": "Remotionvideo: Make a short video",
+  "heroText": "Make a free portrait video without installing a project. Replace a photo and title, check the preview and download the finished clip. No account is needed for the free scene.",
+  "ctas": [
+    {
+      "label": "Download my video",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Your photo, in motion",
+      "body": "The free scene makes a complete six-second, silent portrait video. Your photo, title and export stay on your device; see [how your data is handled](/privacy/).",
+      "items": [
+        {
+          "title": "Bring a photo",
+          "body": "Use a readable JPEG, PNG or WebP from your local files. Pick an image whose subject remains recognizable when cropped to a tall frame."
+        },
+        {
+          "title": "Write a title",
+          "body": "Add your own words and check their line breaks against the image. If the title is long, a readability warning can help you decide what to change; it does not prevent export."
+        },
+        {
+          "title": "Check the composition",
+          "body": "Watch the video preview from beginning to end. Look at the edges for important details that might fall outside the portrait crop and make sure the title remains legible."
+        }
+      ]
+    },
+    {
+      "id": "export-help",
+      "title": "Save a playable file",
+      "body": "Preview and export a short video in your browser; available formats depend on your device.",
+      "items": [
+        {
+          "title": "MP4 or WebM",
+          "body": "The browser video export uses a supported format; the file extension matches the result. [MDN's media guidance](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/isTypeSupported_static) explains why recording support varies by format and device."
+        },
+        {
+          "title": "While it works",
+          "body": "Export shows its progress and can be cancelled. The image and title are captured when export starts, so later edits belong to the next clip."
+        },
+        {
+          "title": "If something goes wrong",
+          "body": "An unreadable image leaves your previous preview in place. If export fails, retry or try another compatible browser; a cancelled or failed export is not presented as a finished file."
+        },
+        {
+          "title": "After export",
+          "body": "Save the file and play it back to check the finished animation. If a recipient cannot open it, check that their player supports the file's format."
+        }
+      ]
+    },
+    {
+      "id": "sample-credits",
+      "title": "About the sample",
+      "body": "The starting image is [Earthrise](https://commons.wikimedia.org/wiki/File:Earthrise.jpg), photographed by Bill Anders for NASA. It is in the public domain in the United States.",
+      "items": [
+        {
+          "title": "Use your own work",
+          "body": "Choose a photo you have permission to use, especially if you plan to publish the video. The sample lets you inspect the animation before preparing your own image."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "Made for short clips",
+      "body": "This tool makes a photo animation from a preset rather than importing an existing project or running custom code. Remotionvideo is an independent tool and is not affiliated with or endorsed by Remotion.",
+      "items": [
+        {
+          "title": "More visual styles",
+          "body": "Paid plans add animation scenes for creators who want different looks. Compare the [scene plans](/pricing/) before choosing a subscription."
+        },
+        {
+          "title": "Need a hand?",
+          "body": "If the result looks wrong, send the input and the result you expected through the [contact form](/contact/)."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Make your clip",
+      "body": "[Make my video](/)"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the video in a presentation?",
+      "answer": "You can use a video in a presentation when you have the necessary rights to its photo and text."
+    },
+    {
+      "question": "What should I check before sharing?",
+      "answer": "Play the downloaded file in the application where you plan to show it, and check that the title is easy to read."
+    },
+    {
+      "question": "Can I keep a copy of the exported video?",
+      "answer": "Yes. Save the downloaded file wherever you normally keep your work."
+    },
+    {
+      "question": "Can I make another video later?",
+      "answer": "Yes. Return to the tool and prepare a new clip with your chosen material."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Remotionvideo",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "description": "Make, preview and download a short photo video in your browser.",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I use the video in a presentation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can use a video in a presentation when you have the necessary rights to its photo and text."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I check before sharing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Play the downloaded file in the application where you plan to show it, and check that the title is easy to read."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I keep a copy of the exported video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Save the downloaded file wherever you normally keep your work."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I make another video later?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Return to the tool and prepare a new clip with your chosen material."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
