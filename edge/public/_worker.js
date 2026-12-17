@@ -7,6 +7,7 @@ export default {
       if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, {status: 403});
       return Response.redirect(canonical + url.pathname + url.search, 308);
     }
+    if (url.pathname === '/api/_site/events') return env.EVENTS.fetch(request);
     return env.STUDIO.fetch(request);
   }
 };

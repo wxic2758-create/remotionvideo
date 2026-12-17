@@ -20,7 +20,7 @@ binding = "CF_VERSION_METADATA"
 
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-89539e69-204-remotionvideo.shipsite-preview.dev"
-SHIPSITE_PROJECT_ID = "prj_89539e69-204"
+SHIPSITE_PROJECT_ID = "prj_0175ea7570dd10fe75f00f87"
 SHIPSITE_ENVIRONMENT = "production"
 
 [env.preview]
@@ -41,7 +41,7 @@ binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-89539e69-204-remotionvideo.shipsite-preview.dev"
-SHIPSITE_PROJECT_ID = "prj_89539e69-204"
+SHIPSITE_PROJECT_ID = "prj_0175ea7570dd10fe75f00f87"
 SHIPSITE_ENVIRONMENT = "preview"
 
 [env.production]
@@ -62,7 +62,7 @@ binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://remotionvideo.pages.dev"
-SHIPSITE_PROJECT_ID = "prj_89539e69-204"
+SHIPSITE_PROJECT_ID = "prj_0175ea7570dd10fe75f00f87"
 SHIPSITE_ENVIRONMENT = "production"
 
 [env.preview.triggers]

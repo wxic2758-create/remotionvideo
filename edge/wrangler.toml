@@ -5,3 +5,7 @@ compatibility_date = "2026-10-01"
 [[services]]
 binding = "STUDIO"
 service = "shipsite-site-prj-89539e69-204-remotionvideo"
+
+[[services]]
+binding = "EVENTS"
+service = "remotionvideo-pages-dev"

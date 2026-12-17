@@ -1,0 +1,15 @@
+name = "remotionvideo-pages-dev"
+main = "backend/events-entry.mjs"
+compatibility_date = "2026-10-01"
+workers_dev = false
+preview_urls = false
+
+[vars]
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_0175ea7570dd10fe75f00f87"
+NEXT_PUBLIC_SITE_URL = "https://remotionvideo.pages.dev"
+
+[[d1_databases]]
+binding = "EVENT_DB"
+database_name = "shipsite-prj-89539e69-204-remotionvideo-production"
+database_id = "a48f3324-db95-4da0-9e08-c4f1e12025da"

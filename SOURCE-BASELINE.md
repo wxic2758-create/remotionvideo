@@ -22,3 +22,13 @@ Pages if the handler or its binding changes. Keep the conversion database
 attached to the production Worker.
 
 Run `node --test scripts/test-{public,conversion}.mjs` before publishing.
+
+## Shipsite project migration
+
+The canonical Shipsite project is `prj_0175ea7570dd10fe75f00f87`. The serving
+Worker name and D1 database retain their original names. Preserve those bindings.
+Shipsite looks up the event service by the imported project's slug.
+Deploy `wrangler.events.toml` before updating Pages and keep that service
+private. Only /api/_site/events uses the EVENTS binding. All remaining
+traffic continues through STUDIO. Test with
+`node --test scripts/test-{public,conversion,entry}.mjs`.

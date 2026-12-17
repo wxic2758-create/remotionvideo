@@ -1,6 +1,6 @@
 // One Worker and one authoritative project per production host. The request
 // cannot nominate a project or create a financial/entitlement event.
-const project = 'prj_89539e69-204';
+const project = 'prj_0175ea7570dd10fe75f00f87';
 const legacy = 'https://shipsite-site-prj-89539e69-204-remotionvideo.wxic2758.workers.dev';
 const canonical = 'https://remotionvideo.pages.dev';
 const steps = new Set(['page_view','task_start','task_complete','task_error','export','share','download']);
