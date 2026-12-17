@@ -28,3 +28,19 @@ test('release metadata follows the public URL',()=>{
   const raw=readFileSync('dist/'+name,'utf8'); assert.ok(raw.includes(canonical)&&!raw.includes(old));
  }
 });
+test('the maker preloads a lossless portrait sample and preserves every visible pixel', async()=>{
+  const sharp = (await import('sharp')).default;
+  const html=readFileSync('dist/index.html','utf8');
+  const url='/images/derived/earthrise.portrait.webp';
+  const preload=html.match(/<link [^>]+>/g).find(x=>x.includes(url)&&x.includes('rel="preload"')&&x.includes('as="image"'));
+  assert.ok(preload,'preload the sample before hydration');
+  const source=sharp('public/images/earthrise.jpg');
+  const {width,height}=await source.metadata();
+  const bytes=readFileSync('dist'+url);
+  const {data, info}=await sharp(bytes).raw().toBuffer({resolveWithObject:true});
+  assert.equal(info.height,height);
+  assert.ok(info.width > height * 720 / 1280 + 8);
+  const original=await source.extract({left:(width-info.width)/2,top:0,width:info.width,height}).raw().toBuffer();
+  assert.ok(data.equals(original));
+  assert.ok(bytes.length<readFileSync('public/images/earthrise.jpg').length/2);
+});

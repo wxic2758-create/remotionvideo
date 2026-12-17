@@ -1,4 +1,5 @@
 'use client';
+import {preload} from 'react-dom';
 import { conversion } from '../../lib/conversion';
 import {useState,useEffect,useRef} from 'react';
 const W=720,H=1280,N=144,FPS=24;
@@ -9,10 +10,18 @@ function draw(c:HTMLCanvasElement,img:HTMLImageElement,title:string,time:number)
  g.fillStyle='white';g.font='bold 62px Arial';const lines:string[]=[];let line='';
  for(const word of title.split(/\s+/)){if(line&&g.measureText(line+' '+word).width>620){lines.push(line);line=word}else line=line?line+' '+word:word}lines.push(line);lines.forEach((s,i)=>g.fillText(s,48,H-96-(lines.length-1-i)*72,620));
 }
+const sample='/images/derived/earthrise.portrait.webp';
 export default function Maker(){
+ preload(sample,{as:'image',type:'image/webp',fetchPriority:'high'});
  const [title,setTitle]=useState('Earthrise'),[image,setImage]=useState<HTMLImageElement|null>(null),[play,setPlay]=useState(false),[time,setTime]=useState(0),[busy,setBusy]=useState(false),[pct,setPct]=useState(0),[msg,setMsg]=useState(''),[result,setResult]=useState<{url:string,ext:string}|null>(null);
  const canvas=useRef<HTMLCanvasElement>(null),cancel=useRef(false),version=useRef(0),pos=useRef(0);pos.current=time;
- useEffect(()=>{const im=new Image();im.onload=()=>setImage(prev=>prev??im);im.src='/images/earthrise.jpg';return()=>{im.onload=null;cancel.current=true}},[]);
+ useEffect(()=>{
+   const im=new Image();
+   im.onload=()=>setImage(prev=>prev??im);
+   im.onerror=()=>{im.onerror=null;im.src='/images/earthrise.jpg'};
+   im.src=sample;
+   return()=>{im.onload=null;im.onerror=null;cancel.current=true};
+ },[]);
  useEffect(()=>()=>{if(result)URL.revokeObjectURL(result.url)},[result]);
  useEffect(()=>{if(image&&canvas.current)draw(canvas.current,image,title,time)},[image,title,time]);
  useEffect(()=>{if(!play)return;let frame=0;const start=performance.now()-(pos.current>=6?0:pos.current*1000);function tick(now:number){const t=Math.min(6,(now-start)/1000);setTime(t);if(t>=6)setPlay(false);else frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame)},[play]);
