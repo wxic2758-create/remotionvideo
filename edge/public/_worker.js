@@ -13,6 +13,11 @@ export default {
       const proof = await env.ASSETS.fetch(new Request(asset, {method: request.method}));
       if (proof.status === 200) return proof;
     }
+    // Pages assets provide the site's verified files, never echo a requested key.
+    if (['GET','HEAD'].includes(request.method) &&
+        (/^\/(?:BingSiteAuth\.xml|indexnow-key\.txt|[a-f0-9]{32}\.txt)$/.test(url.pathname))) {
+      return env.ASSETS.fetch(request);
+    }
     if (url.pathname === '/api/_site/events') return env.EVENTS.fetch(request);
     return env.STUDIO.fetch(request);
   }

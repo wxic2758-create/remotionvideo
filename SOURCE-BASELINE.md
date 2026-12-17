@@ -37,3 +37,8 @@ For the Pages entry, preserve the public Search Console HTML verification
 file from the site owner's account in edge/public during deployment. Keep
 that file outside the repository. The application and its existing HTML
 verification tag are served unmodified by STUDIO.
+
+Run `node edge/check-files.mjs` before a Pages release. Keep BingSiteAuth.xml,
+the existing Google HTML verification file and the two identical IndexNow
+files (indexnow-key.txt and the standard key-named copy) in edge/public.
+These site-specific assets stay in the production workspace outside Git.

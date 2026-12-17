@@ -25,3 +25,19 @@ test('the verification URL serves the matched file and never invents proof',asyn
   assert.equal(await file.text(),'file');
   assert.equal((await edge.fetch(new Request(site+'/googleabc124.html'),env)).status,404);
 });
+
+test('ownership files come only from their exact Pages assets and are read-only', async () => {
+  const files = ['/BingSiteAuth.xml','/indexnow-key.txt','/'+ 'a'.repeat(32)+'.txt'];
+  const env = {
+    ASSETS:{fetch:r=>new Response(null,{status:files.includes(new URL(r.url).pathname)?200:404})},
+    STUDIO:{fetch:()=>new Response('app',{status:404})}
+  };
+  const read=async (path,method='GET')=>(await edge.fetch(new Request(site+path,{method}),env)).status;
+  for(const path of files) {
+    assert.equal(await read(path),200);
+    assert.equal(await read(path,'HEAD'),200);
+    assert.notEqual(await read(path,'POST'),200);
+  }
+  assert.equal(await read('/'+'b'.repeat(32)+'.txt'),404);
+  assert.equal(await read('/BingSiteAuth.xml.bak'),404);
+});
