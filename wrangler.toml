@@ -61,7 +61,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-89539e69-204-remotionvideo.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-89539e69-204-remotionvideo.wxic2758.workers.dev"
 SHIPSITE_PROJECT_ID = "prj_89539e69-204"
 SHIPSITE_ENVIRONMENT = "production"
 
@@ -70,3 +70,8 @@ crons = ["17 3 * * *"]
 
 [env.production.triggers]
 crons = ["17 3 * * *"]
+
+[[env.production.d1_databases]]
+binding = "EVENT_DB"
+database_name = "shipsite-prj-89539e69-204-remotionvideo-production"
+database_id = "a48f3324-db95-4da0-9e08-c4f1e12025da"
