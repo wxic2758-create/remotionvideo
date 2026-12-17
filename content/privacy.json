@@ -17,8 +17,8 @@
     },
     {
       "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "title": "Analytics and cookies",
+      "body": "We count visits and tool actions in aggregate without cookies or visitor IDs. Google Analytics is optional and off by default. If you allow it, we save your preference on this device. Google receives page views, interactions and browser information and may set first-party cookies for up to 30 days after your last visit. We exclude the contact page and pages opened with query parameters. We keep advertising features off. You can turn Google Analytics off here at any time. We honor Do Not Track and Global Privacy Control for both kinds of measurement."
     },
     {
       "id": "non-affiliation",
@@ -35,6 +35,6 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy Policy",
-    "dateModified": "2026-12-07"
+    "dateModified": "2026-12-17"
   }
 }

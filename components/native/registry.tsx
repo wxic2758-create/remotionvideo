@@ -32,13 +32,18 @@ export type NativeRouteProps = {
 
 import Contact from './Contact';
 import Maker from './Maker';
+import Analytics from './Analytics';
+import site from '../../lib/site-config.json';
+import AnalyticsChoice from './AnalyticsChoice';
 
 function Policy({ content, config, route }: NativeRouteProps) {
   return <main className="container reading"><a href="/">{config.brandName}</a>
+    <Analytics />
     <h1>{content.h1}</h1><p>{renderCopy(content.heroText)}</p>
     {route.path === '/' && <Maker />}
     {content.sections.map(section => <section id={section.id} key={section.id}>
       <h2>{section.title}</h2><p>{renderCopy(section.body)}</p>
+      {route.path==='/privacy/' && section.id==='cookies' && <AnalyticsChoice measurementId={site.analyticsTags.ga4} />}
       {section.items?.map(item => <div key={item.title}><h3>{item.title}</h3><p>{renderCopy(item.body)}</p></div>)}
       {section.table && <table><caption>{section.table.caption}</caption><thead><tr>{section.table.columns.map(col => <th key={col} scope="col">{col}</th>)}</tr></thead><tbody>{section.table.rows.map(row => <tr key={row.cells[0]}>{row.cells.map((cell,i) => <td key={i}>{cell}</td>)}</tr>)}</tbody></table>}
     </section>)}
