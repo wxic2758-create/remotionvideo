@@ -29,7 +29,10 @@ export default function AnalyticsChoice({measurementId}:{measurementId: string})
         localStorage.removeItem(key);
         window.dispatchEvent(new Event('rv-ga-choice'));
         for(const name of ['_ga','_ga_'+measurementId.slice(2)]){
-          document.cookie=name+'=; Path=/; Max-Age=0; Secure; SameSite=Lax';
+          // GA may set both host-only and explicit-domain cookies on a Pages hostname.
+          const expired=name+'=; Path=/; Max-Age=0; Secure; SameSite=Lax';
+          document.cookie=expired;
+          document.cookie=expired+'; Domain='+location.hostname;
         }
       } else {
         localStorage.setItem(key,'on');
