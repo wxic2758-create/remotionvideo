@@ -2,7 +2,7 @@ let viewed = false;
 type Step = 'page_view'|'task_start'|'task_complete'|'task_error'|'share'|'download'|'export';
 type Props = Record<string,string | boolean | number>;
 export function conversion(name:Step, fields:Props = {}) {
-  if (typeof window === 'undefined' || location.origin !== 'https://shipsite-site-prj-89539e69-204-remotionvideo.wxic2758.workers.dev' ||
+  if (typeof window === 'undefined' || location.origin !== 'https://remotionvideo.pages.dev' ||
       ['yes','1'].includes(navigator.doNotTrack || '') || (navigator as Navigator & {globalPrivacyControl?:boolean}).globalPrivacyControl) return;
   try {
     const props:Props={...fields};

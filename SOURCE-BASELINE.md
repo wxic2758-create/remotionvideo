@@ -7,8 +7,18 @@ original project's version-specific source endpoint.
 Use the locked dependencies with `npm run build`, setting
 `NEXT_PUBLIC_BUILD_ENV=production`,
 `NEXT_PUBLIC_SHIPSITE_VERSION_ID=ver_1c41a6f9-8ec` and
-`NEXT_PUBLIC_SITE_URL=https://shipsite-site-prj-89539e69-204-remotionvideo.wxic2758.workers.dev`.
+`NEXT_PUBLIC_SITE_URL=https://remotionvideo.pages.dev`.
 The six explicit Tailwind utility entries reproduce the CSS served on the
 production Worker without internal files. `wrangler.toml` retains the original
 binding template. The existing production binding remains the source of
 runtime secrets. No workflow in this repository deploys the site.
+
+## Public entry
+
+The public origin is https://remotionvideo.pages.dev. The Pages handler in
+`edge/` forwards requests to the existing production Worker through its
+STUDIO service binding. Publish site updates to that Worker. Only redeploy
+Pages if the handler or its binding changes. Keep the conversion database
+attached to the production Worker.
+
+Run `node --test scripts/test-{public,conversion}.mjs` before publishing.

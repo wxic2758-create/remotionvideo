@@ -120,6 +120,16 @@ export default {
   },
   async fetch(request, env) {
     if (new URL(request.url).pathname === '/api/_site/events') return recordConversion(request,env);
+    // workers.dev is unreachable on some networks. Send accessible legacy
+    // links to the stable Pages entry, without redirecting API writes.
+    const incoming = new URL(request.url);
+    if (env.SHIPSITE_ENVIRONMENT === 'production' &&
+        env.NEXT_PUBLIC_SITE_URL === 'https://remotionvideo.pages.dev' &&
+        incoming.hostname === 'shipsite-site-prj-89539e69-204-remotionvideo.wxic2758.workers.dev' &&
+        (request.method === 'GET' || request.method === 'HEAD') &&
+        !incoming.pathname.startsWith('/api/')) {
+      return Response.redirect(env.NEXT_PUBLIC_SITE_URL + incoming.pathname + incoming.search, 307);
+    }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const url = new URL(request.url);

@@ -18,7 +18,7 @@ test('project attribution, privacy, paid event rejection and probe isolation', a
    try {for(const item of list) await item.run(); sql.exec('COMMIT');}
    catch(e){sql.exec('ROLLBACK');throw e;}
  }};
- const origin='https://shipsite-site-prj-89539e69-204-remotionvideo.wxic2758.workers.dev', project='prj_89539e69-204', plan='monthly';
+ const origin='https://remotionvideo.pages.dev', project='prj_89539e69-204', plan='monthly';
  const env={EVENT_DB:DB,SHIPSITE_ENVIRONMENT:'production',NEXT_PUBLIC_SITE_URL:origin};
  const request=(name, extra={}, props={},path='/')=>new Request(origin+'/api/_site/events',{
    method:'POST',headers:{origin,'Content-Type':'application/json', ...extra},

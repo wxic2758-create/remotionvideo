@@ -1,0 +1,7 @@
+name = "remotionvideo"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-10-01"
+
+[[services]]
+binding = "STUDIO"
+service = "shipsite-site-prj-89539e69-204-remotionvideo"

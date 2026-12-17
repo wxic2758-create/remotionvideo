@@ -61,7 +61,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-89539e69-204-remotionvideo.wxic2758.workers.dev"
+NEXT_PUBLIC_SITE_URL = "https://remotionvideo.pages.dev"
 SHIPSITE_PROJECT_ID = "prj_89539e69-204"
 SHIPSITE_ENVIRONMENT = "production"
 
