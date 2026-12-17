@@ -32,3 +32,8 @@ Deploy `wrangler.events.toml` before updating Pages and keep that service
 private. Only /api/_site/events uses the EVENTS binding. All remaining
 traffic continues through STUDIO. Test with
 `node --test scripts/test-{public,conversion,entry}.mjs`.
+
+For the Pages entry, preserve the public Search Console HTML verification
+file from the site owner's account in edge/public during deployment. Keep
+that file outside the repository. The application and its existing HTML
+verification tag are served unmodified by STUDIO.

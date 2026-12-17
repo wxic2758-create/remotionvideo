@@ -15,3 +15,13 @@ test('only the event endpoint goes to the private event service',async()=>{
   }
   assert.equal((await edge.fetch(new Request('https://preview.remotionvideo.pages.dev/api/_site/events',{method:'POST'}),env)).status,403);
 });
+test('the verification URL serves the matched file and never invents proof',async()=>{
+  const env={
+    ASSETS:{fetch:r=>new Response('file',{status:new URL(r.url).pathname==='/googleabc123'?200:404})},
+    STUDIO:{fetch:()=>new Response('unknown',{status:404})}
+  };
+  const file=await edge.fetch(new Request(site+'/googleabc123.html'),env);
+  assert.equal(file.status,200);
+  assert.equal(await file.text(),'file');
+  assert.equal((await edge.fetch(new Request(site+'/googleabc124.html'),env)).status,404);
+});
