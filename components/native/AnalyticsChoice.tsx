@@ -9,24 +9,38 @@ function optedOut() {
 
 export default function AnalyticsChoice({measurementId}:{measurementId: string}) {
   const [mode, setMode] = useState<'loading'|'on'|'off'|'blocked'|'unavailable'>('loading');
-  function read() {
+  const [defaultAllowed, setDefaultAllowed] = useState(false);
+  function read(allowed = defaultAllowed) {
     try {
-      setMode(optedOut() ? 'blocked' : localStorage.getItem(key)==='on' ? 'on' : 'off');
+      const saved = localStorage.getItem(key);
+      setMode(optedOut() ? 'blocked' : saved === 'on' || (saved === null && allowed) ? 'on' : 'off');
     } catch { setMode('unavailable'); }
   }
   useEffect(()=>{
-    read();
-    window.addEventListener('storage', read);
-    window.addEventListener('pageshow', read);
-    return ()=>{
-      window.removeEventListener('storage', read);
-      window.removeEventListener('pageshow', read);
-    };
+    const controller = new AbortController();
+    void fetch('/api/ga4-view', {
+      method: 'HEAD', cache: 'no-store', credentials: 'same-origin', referrerPolicy: 'no-referrer',
+      redirect: 'error', signal: controller.signal,
+    }).then(response => {
+      const allowed = response.status === 204 && response.headers.get('X-GA4-Default') === '1';
+      setDefaultAllowed(allowed);
+      read(allowed);
+    }).catch(() => { if (!controller.signal.aborted) read(false); });
+    return () => controller.abort();
   },[]);
+  useEffect(()=>{
+    const sync = () => read();
+    window.addEventListener('storage', sync);
+    window.addEventListener('pageshow', sync);
+    return ()=>{
+      window.removeEventListener('storage', sync);
+      window.removeEventListener('pageshow', sync);
+    };
+  },[defaultAllowed]);
   function toggle(){
     try {
       if (mode==='on' || optedOut()) {
-        localStorage.removeItem(key);
+        localStorage.setItem(key,'off');
         window.dispatchEvent(new Event('rv-ga-choice'));
         for(const name of ['_ga','_ga_'+measurementId.slice(2)]){
           // GA may set both host-only and explicit-domain cookies on a Pages hostname.

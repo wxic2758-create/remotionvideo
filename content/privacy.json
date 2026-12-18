@@ -18,7 +18,7 @@
     {
       "id": "cookies",
       "title": "Analytics and cookies",
-      "body": "We count visits and tool actions in aggregate without cookies or visitor IDs. Google Analytics is optional and off by default. If you allow it, we save your preference on this device. Google receives page views, interactions and browser information and may set first-party cookies for up to 30 days after your last visit. We exclude the contact page and pages opened with query parameters. We keep advertising features off. You can turn Google Analytics off here at any time. We honor Do Not Track and Global Privacy Control for both kinds of measurement."
+      "body": "We count visits and tool actions in aggregate without cookies or visitor IDs. Google Analytics counts eligible public page visits by default where prior consent is not required. You can change your choice below, and we save it on this device. Google receives page views and basic browser information from a measurement frame. Google may set analytics cookies. We exclude the contact page and pages opened with query parameters. We keep advertising features off. You can turn Google Analytics off here at any time. We honor Do Not Track and Global Privacy Control for both kinds of measurement."
     },
     {
       "id": "non-affiliation",

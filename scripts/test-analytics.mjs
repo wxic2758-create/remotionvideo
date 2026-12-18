@@ -1,43 +1,53 @@
 import test from 'node:test';
-import { strict as assert } from 'node:assert';
+import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import vm from 'node:vm';
-const origin='https://remotionvideo.pages.dev';
-const id=JSON.parse(readFileSync('lib/site-config.json')).analyticsTags.ga4;
-const html=path=>readFileSync('dist/'+path+'index.html','utf8');
-const code=path=>html(path).match(/<script id="rv-analytics">([\s\S]+?)<\/script>/)?.[1];
-test('GA4 renders without a network tag, preview, contact and private data are excluded',()=>{
-  for(const path of ['','terms/','pricing/','privacy/']){
-    assert.ok(code(path)?.includes(id),path);
-    assert.doesNotMatch(html(path),/<script[^>]*src="https:\/\/www.googletagmanager/);
+import { ga4Frame } from '../lib/ga4-permission.mjs';
+
+const origin = 'https://remotionvideo.pages.dev';
+const id = JSON.parse(readFileSync('lib/site-config.json')).analyticsTags.ga4;
+const production = { SHIPSITE_ENVIRONMENT: 'production' };
+const html = path => readFileSync('dist/' + path + 'index.html', 'utf8');
+
+test('GA4 only mounts the frame controller on public production pages', () => {
+  for (const path of ['', 'terms/', 'pricing/', 'privacy/']) {
+    assert.match(html(path), /<script id="rv-analytics">/);
+    assert.doesNotMatch(html(path), /<script[^>]*src="https:\/\/www.googletagmanager/);
   }
-  assert.ok(!code('contact/'));
-  assert.match(html('privacy/'),/Google Analytics/);
+  assert.doesNotMatch(html('contact/'), /<script id="rv-analytics">/);
+  assert.match(html('privacy/'), /Google Analytics/);
 });
-function run(allowed,nav={},host=origin,search='') {
- const tags=[], events={};
- const ctx={location:{origin:host,pathname:'/',search,hash:''},navigator:nav,
- localStorage:{getItem(){if(allowed==='error') throw Error('blocked');return allowed}},
- document:{createElement:()=>({}),head:{appendChild:x=>tags.push(x)},cookie:'',referrer:'https://outside.test/?secret=abc'},
- addEventListener(name,fn){events[name]=fn}};
- ctx.window=ctx;
- vm.runInNewContext(code(''),ctx);
- return {ctx,tags,events,set(v){allowed=v}};
+
+function view({ country, consent = false, path = '/', headers = {}, site = origin, dest = 'iframe' } = {}) {
+  const search = new URLSearchParams({ page: path });
+  if (consent) search.set('consent', '1');
+  const request = new Request(site + '/api/ga4-view?' + search, {
+    headers: { 'Sec-Fetch-Dest': dest, ...headers },
+  });
+  Object.defineProperty(request, 'cf', { value: { country } });
+  return ga4Frame(request, production);
 }
-test('no consent, storage failure, privacy signals and other hosts all block external requests',()=>{
- for (const args of [[null],['off'],['error'],['on',{doNotTrack:'1'}],['on',{globalPrivacyControl:true}],['on',{},'https://preview.test'],['on',{},origin,'?email=secret']]) {
-   const {ctx,tags}=run(...args);assert.equal(tags.length,0);assert.equal(ctx.dataLayer,undefined);
- }
+
+test('the regional gate fails closed and DNT, GPC, private routes and signed-in visits override consent', () => {
+  for (const entry of [{}, {country:'DE'}, {country:'XX'}, {country:'GB'},
+    {country:'US', consent:true, headers:{DNT:'1'}},
+    {country:'US', consent:true, headers:{'Sec-GPC':'1'}},
+    {country:'US', consent:true, headers:{Cookie:'shipsite_session_hint=1'}},
+    {country:'US', path:'/contact/'}, {country:'US', path:'/?private=1'},
+    {country:'US', site:'https://remotioncreator.com'}, {country:'US', dest:'document'}]) {
+    assert.equal(view(entry).status, 404, JSON.stringify(entry));
+  }
+  assert.equal(view({country:'DE', consent:true}).status, 200);
 });
-test('consent loads once, disables ads and supports revoking consent across tabs',()=>{
- const {ctx,tags,events,set}=run('on');
- events.pageshow();
- assert.equal(tags.length,1); assert.equal(tags[0].src,'https://www.googletagmanager.com/gtag/js?id='+id);
- assert.equal(tags[0].referrerPolicy,'no-referrer');
- const data=ctx.dataLayer.map(x=>Array.from(x));
- assert.equal(data[0][2].ad_storage,'denied');
- assert.equal(data[0][2].analytics_storage,'granted');
- assert.equal(data.find(x=>x[0]==='config')[2].allow_google_signals,false);
- assert.ok(!JSON.stringify(data).includes('secret'));
- set(null);events.storage();assert.equal(ctx['ga-disable-'+id],true);
+
+test('the frame queues one sanitized page view with ads denied and no cached permission', async () => {
+  const response = view({country:'US'});
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('Cache-Control'), /no-store/);
+  assert.match(response.headers.get('Content-Security-Policy'), /sandbox allow-scripts allow-same-origin/);
+  const body = await response.text();
+  assert.equal(body.match(/gtag\('event', 'page_view'/g)?.length, 1);
+  assert.ok(body.includes(id));
+  assert.ok(body.includes('"page_location":"https://remotionvideo.pages.dev/"'));
+  assert.ok(body.includes('send_page_view:false'));
+  assert.ok(body.includes("ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'"));
 });

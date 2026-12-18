@@ -1,40 +1,49 @@
 import config from '../../lib/site-config.json';
 import { isPreviewDeployment } from '../../lib/site-config';
 
-// The visitor's choice applies only to GA4. No vendor code, cookies or
-// cookieless pings before permission. First-party aggregate counts stay separate.
 export default function Analytics() {
-  const id = config.analyticsTags?.ga4;
-  if (!/^G-[A-Z0-9]+$/.test(id) || isPreviewDeployment()) return null;
+  if (!/^G-[A-Z0-9]+$/.test(config.analyticsTags?.ga4) || isPreviewDeployment()) return null;
   const script = `(function(){
-    if (location.origin !== 'https://remotionvideo.pages.dev' || location.search || (location.hash && location.hash !== '#cookies')) return;
-    var id = '${id}', loaded = false;
-    function gtag(){window.dataLayer.push(arguments)}
-    function sync(){
-      var enabled=false;
+    var path = location.pathname;
+    if (location.origin !== 'https://remotionvideo.pages.dev' ||
+        !['/', '/privacy/', '/pricing/', '/terms/'].includes(path)) return;
+
+    var frame, sent = false, pending = false;
+    function choice() {
       try {
-        enabled = localStorage.getItem('rv.ga4.v1') === 'on' &&
-          !/^(1|yes)$/i.test(navigator.doNotTrack || '') && !navigator.globalPrivacyControl;
-      } catch (_) {}
-      window['ga-disable-'+id]=!enabled;
-      if(!enabled || loaded) return;
-      loaded=true;
-      window.dataLayer=window.dataLayer||[];
-      gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-      gtag('js',new Date());
-      gtag('config','${id}',{
-        allow_google_signals:false,allow_ad_personalization_signals:false,
-        page_location:location.origin+location.pathname,page_referrer:'',
-        cookie_domain:'none',cookie_flags:'SameSite=Lax;Secure',cookie_expires:2592000
-      });
-      var tag=document.createElement('script');
-      tag.async=true;
-      tag.referrerPolicy='no-referrer';
-      tag.src='https://www.googletagmanager.com/gtag/js?id=${id}';
-      document.head.appendChild(tag);
+        if (location.pathname !== path || location.search || (location.hash && location.hash !== '#cookies') ||
+            /^(1|yes)$/i.test(navigator.doNotTrack || '') || navigator.globalPrivacyControl ||
+            navigator.webdriver || /(?:^|;\\s*)shipsite_session_hint=/.test(document.cookie)) return 'off';
+        return localStorage.getItem('rv.ga4.v1');
+      } catch (_) { return 'off'; }
+    }
+    function stop() { if (frame) frame.remove(); }
+    async function sync() {
+      if (choice() === 'off') { stop(); return; }
+      if (sent || pending) return;
+      pending = true;
+      var response = await fetch('/api/ga4-view', {
+        method: 'HEAD', cache: 'no-store', credentials: 'same-origin', referrerPolicy: 'no-referrer', redirect: 'error'
+      }).catch(function(){return null;});
+      pending = false;
+      var saved = choice();
+      if (saved === 'off' || !response || response.status !== 204 || response.headers.get('X-GA4-Available') !== '1' ||
+          (saved !== 'on' && response.headers.get('X-GA4-Default') !== '1')) return;
+      sent = true;
+      frame = document.createElement('iframe');
+      frame.hidden = true;
+      frame.title = 'Site measurement';
+      frame.sandbox.add('allow-scripts', 'allow-same-origin');
+      frame.referrerPolicy = 'no-referrer';
+      var params = new URLSearchParams({page:path});
+      if (saved === 'on') params.set('consent', '1');
+      frame.src = '/api/ga4-view?' + params;
+      document.body.append(frame);
     }
     addEventListener('storage',sync);
-    addEventListener('pageshow',sync);
+    addEventListener('pagehide',stop);
+    addEventListener('popstate',sync);
+    addEventListener('hashchange',sync);
     addEventListener('rv-ga-choice',sync);
     sync();
   })();`;

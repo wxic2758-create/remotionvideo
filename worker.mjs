@@ -114,11 +114,14 @@ export function cacheControlFor(pathname, status) {
 import { api } from './backend/routes.mjs';
 import { purge } from './backend/contact.mjs';
 
+import { ga4Frame } from './lib/ga4-permission.mjs';
+
 export default {
   async scheduled(_event, env) {
     if (env.DB) await purge(env.DB);
   },
   async fetch(request, env) {
+    if (new URL(request.url).pathname === '/api/ga4-view') return ga4Frame(request, env);
     if (new URL(request.url).pathname === '/api/_site/events') return recordConversion(request,env);
     // workers.dev is unreachable on some networks. Send accessible legacy
     // links to the stable Pages entry, without redirecting API writes.
