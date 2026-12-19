@@ -45,6 +45,10 @@ SHIPSITE_PROJECT_ID = "prj_0175ea7570dd10fe75f00f87"
 SHIPSITE_ENVIRONMENT = "preview"
 
 [env.production]
+routes = [
+  { pattern = "remotioncreator.com", custom_domain = true },
+  { pattern = "www.remotioncreator.com", custom_domain = true },
+]
 name = "shipsite-site-prj-89539e69-204-remotionvideo"
 workers_dev = true
 
@@ -61,7 +65,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://remotionvideo.pages.dev"
+NEXT_PUBLIC_SITE_URL = "https://remotioncreator.com"
 SHIPSITE_PROJECT_ID = "prj_0175ea7570dd10fe75f00f87"
 SHIPSITE_ENVIRONMENT = "production"
 

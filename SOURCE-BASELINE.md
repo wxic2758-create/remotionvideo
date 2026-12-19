@@ -7,7 +7,7 @@ original project's version-specific source endpoint.
 Use the locked dependencies with `npm run build`, setting
 `NEXT_PUBLIC_BUILD_ENV=production`,
 `NEXT_PUBLIC_SHIPSITE_VERSION_ID=ver_1c41a6f9-8ec` and
-`NEXT_PUBLIC_SITE_URL=https://remotionvideo.pages.dev`.
+`NEXT_PUBLIC_SITE_URL=https://remotioncreator.com`.
 The six explicit Tailwind utility entries reproduce the CSS served on the
 production Worker without internal files. `wrangler.toml` retains the original
 binding template. The existing production binding remains the source of
@@ -15,11 +15,16 @@ runtime secrets. No workflow in this repository deploys the site.
 
 ## Public entry
 
-The public origin is https://remotionvideo.pages.dev. The Pages handler in
-`edge/` forwards requests to the existing production Worker through its
-STUDIO service binding. Publish site updates to that Worker. Only redeploy
-Pages if the handler or its binding changes. Keep the conversion database
-attached to the production Worker.
+The public origin is https://remotioncreator.com, served directly by the
+existing production Worker (`shipsite-site-prj-89539e69-204-remotionvideo`)
+via Cloudflare Custom Domains (`remotioncreator.com` and
+`www.remotioncreator.com`). Browser GET/HEAD requests to `www.remotioncreator.com`,
+`remotionvideo.pages.dev`, and the legacy `workers.dev` host redirect to
+`https://remotioncreator.com` while preserving path and query without
+redirecting `/api/` requests. Keep the conversion database attached to the
+production Worker, and preserve the IndexNow verification files
+(`indexnow-key.txt` and `<key>.txt`) in `dist/` during deployment without
+committing them to Git.
 
 Run `node --test scripts/test-{public,conversion}.mjs` before publishing.
 

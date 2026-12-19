@@ -2,7 +2,8 @@
 // cannot nominate a project or create a financial/entitlement event.
 const project = 'prj_0175ea7570dd10fe75f00f87';
 const legacy = 'https://shipsite-site-prj-89539e69-204-remotionvideo.wxic2758.workers.dev';
-const canonical = 'https://remotionvideo.pages.dev';
+const legacyPages = 'https://remotionvideo.pages.dev';
+const canonical = 'https://remotioncreator.com';
 const steps = new Set(['page_view','task_start','task_complete','task_error','export','share','download']);
 const blocked = r => r.headers.get('DNT') === '1' || r.headers.get('Sec-GPC') === '1';
 const probe = r => r.headers.get('x-shipsite-probe') === '1';
@@ -31,7 +32,7 @@ function projectProps(name, fields) {
 export async function events(request,env) {
   const origin = new URL(request.url).origin;
   if (env.SHIPSITE_ENVIRONMENT !== 'production' || env.NEXT_PUBLIC_SITE_URL !== canonical ||
-      (origin !== canonical && origin !== legacy)) return reply(404,'unavailable');
+      (origin !== canonical && origin !== legacyPages && origin !== legacy)) return reply(404,'unavailable');
   if (request.method==='HEAD') return new Response(null,{status:204,headers});
   if (request.method!=='POST') return reply(405,'method_not_allowed');
   if (blocked(request)) return new Response(null,{status:204,headers});

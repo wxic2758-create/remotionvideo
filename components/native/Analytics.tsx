@@ -5,7 +5,7 @@ export default function Analytics() {
   if (!/^G-[A-Z0-9]+$/.test(config.analyticsTags?.ga4) || isPreviewDeployment()) return null;
   const script = `(function(){
     var path = location.pathname;
-    if (location.origin !== 'https://remotionvideo.pages.dev' ||
+    if (location.origin !== 'https://remotioncreator.com' ||
         !['/', '/privacy/', '/pricing/', '/terms/'].includes(path)) return;
 
     var frame, sent = false, pending = false;

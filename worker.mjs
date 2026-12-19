@@ -123,15 +123,20 @@ export default {
   async fetch(request, env) {
     if (new URL(request.url).pathname === '/api/ga4-view') return ga4Frame(request, env);
     if (new URL(request.url).pathname === '/api/_site/events') return recordConversion(request,env);
-    // workers.dev is unreachable on some networks. Send accessible legacy
-    // links to the stable Pages entry, without redirecting API writes.
+    // Redirect www and legacy hosts to the canonical custom domain on browser
+    // GET/HEAD requests, keeping path and query without redirecting API writes.
     const incoming = new URL(request.url);
+    const redirectHosts = new Set([
+      'www.remotioncreator.com',
+      'remotionvideo.pages.dev',
+      'shipsite-site-prj-89539e69-204-remotionvideo.wxic2758.workers.dev',
+    ]);
     if (env.SHIPSITE_ENVIRONMENT === 'production' &&
-        env.NEXT_PUBLIC_SITE_URL === 'https://remotionvideo.pages.dev' &&
-        incoming.hostname === 'shipsite-site-prj-89539e69-204-remotionvideo.wxic2758.workers.dev' &&
+        env.NEXT_PUBLIC_SITE_URL === 'https://remotioncreator.com' &&
+        redirectHosts.has(incoming.hostname.toLowerCase()) &&
         (request.method === 'GET' || request.method === 'HEAD') &&
         !incoming.pathname.startsWith('/api/')) {
-      return Response.redirect(env.NEXT_PUBLIC_SITE_URL + incoming.pathname + incoming.search, 307);
+      return Response.redirect(env.NEXT_PUBLIC_SITE_URL + incoming.pathname + incoming.search, 301);
     }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });

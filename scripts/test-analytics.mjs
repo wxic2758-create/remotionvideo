@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ga4Frame } from '../lib/ga4-permission.mjs';
 
-const origin = 'https://remotionvideo.pages.dev';
+const origin = 'https://remotioncreator.com';
 const id = JSON.parse(readFileSync('lib/site-config.json')).analyticsTags.ga4;
 const production = { SHIPSITE_ENVIRONMENT: 'production' };
 const html = path => readFileSync('dist/' + path + 'index.html', 'utf8');
@@ -33,7 +33,7 @@ test('the regional gate fails closed and DNT, GPC, private routes and signed-in 
     {country:'US', consent:true, headers:{'Sec-GPC':'1'}},
     {country:'US', consent:true, headers:{Cookie:'shipsite_session_hint=1'}},
     {country:'US', path:'/contact/'}, {country:'US', path:'/?private=1'},
-    {country:'US', site:'https://remotioncreator.com'}, {country:'US', dest:'document'}]) {
+    {country:'US', site:'https://remotionvideo.pages.dev'}, {country:'US', site:'https://www.remotioncreator.com'}, {country:'US', dest:'document'}]) {
     assert.equal(view(entry).status, 404, JSON.stringify(entry));
   }
   assert.equal(view({country:'DE', consent:true}).status, 200);
@@ -47,7 +47,7 @@ test('the frame queues one sanitized page view with ads denied and no cached per
   const body = await response.text();
   assert.equal(body.match(/gtag\('event', 'page_view'/g)?.length, 1);
   assert.ok(body.includes(id));
-  assert.ok(body.includes('"page_location":"https://remotionvideo.pages.dev/"'));
+  assert.ok(body.includes('"page_location":"https://remotioncreator.com/"'));
   assert.ok(body.includes('send_page_view:false'));
   assert.ok(body.includes("ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'"));
 });
