@@ -18,7 +18,7 @@ test('project attribution, privacy, paid event rejection and probe isolation', a
    try {for(const item of list) await item.run(); sql.exec('COMMIT');}
    catch(e){sql.exec('ROLLBACK');throw e;}
  }};
- const origin='https://remotioncreator.com', project='prj_0175ea7570dd10fe75f00f87', plan='monthly';
+ const origin='https://remotioncreator.com', project='prj_0c658688ff999941549b3b32', plan='monthly';
  const env={EVENT_DB:DB,SHIPSITE_ENVIRONMENT:'production',NEXT_PUBLIC_SITE_URL:origin};
  const request=(name, extra={}, props={},path='/')=>new Request(origin+'/api/_site/events',{
    method:'POST',headers:{origin,'Content-Type':'application/json', ...extra},
