@@ -142,7 +142,7 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const url = new URL(request.url);
-    const clarity = await clarityDocument(request, env.ASSETS, url);
+    const clarity = clarityDocument(request, url);
     if (clarity) return clarity;
     const response = url.pathname.startsWith('/api/') ? await api(request, env, url) : await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
