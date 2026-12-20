@@ -21,6 +21,11 @@
       "body": "We count visits and tool actions in aggregate without cookies or visitor IDs. Google Analytics counts eligible public page visits by default where prior consent is not required. You can change your choice below, and we save it on this device. Google receives page views and basic browser information from a measurement frame. Google may set analytics cookies. We exclude the contact page and pages opened with query parameters. We keep advertising features off. You can turn Google Analytics off here at any time. We honor Do Not Track and Global Privacy Control for both kinds of measurement."
     },
     {
+      "id": "session-replay",
+      "title": "Microsoft Clarity session replay",
+      "body": "Microsoft Clarity records masked scrolling and clicks on one public guide only, after a separate opt-in. Microsoft receives browser and connection details. No Clarity analytics or advertising cookies are requested. You can turn replay off at any time. Do Not Track and Global Privacy Control keep replay off. [Replay preferences](/session-replay/)."
+    },
+    {
       "id": "non-affiliation",
       "title": "Non-Affiliation",
       "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
