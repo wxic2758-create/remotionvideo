@@ -171,15 +171,7 @@ function completeJsonLd(
   ctx: { title: string; h1: string; url: string; date: string | null; author: string | null; homeUrl: string; pageType: "AboutPage" | "ContactPage" | "WebPage" | null },
 ): unknown {
   if (Array.isArray(value)) {
-    // A HowTo beside the page's own Article describes the same page twice;
-    // turned into an Article it would be a second Article for one page (Beat
-    // Maker's /how-to-make-a-beat/ graph held both), so it goes and the
-    // Article stands. A HowTo alone becomes the Article below.
-    const declaresAny = (item: unknown, list: readonly string[]) => Boolean(item) && typeof item === "object"
-      && ([] as unknown[]).concat((item as Record<string, unknown>)["@type"]).some((type) => typeof type === "string" && list.includes(type));
-    const ownArticle = value.some((item) => declaresAny(item, ["Article", "NewsArticle", "BlogPosting"]) && !declaresAny(item, ["HowTo"]));
-    const kept = ownArticle ? value.filter((item) => !declaresAny(item, ["HowTo"])) : value;
-    return kept.map((item) => completeJsonLd(item, ctx));
+    return value.map((item) => completeJsonLd(item, ctx));
   }
   if (!value || typeof value !== "object") return value;
   const node = { ...(value as Record<string, unknown>) };
@@ -190,10 +182,6 @@ function completeJsonLd(
     types = [...new Set(types.map((type) => (from.includes(type) ? to : type)))];
     node["@type"] = types.length === 1 ? types[0] : types;
   };
-  if (types.includes("HowTo")) {
-    retype(["HowTo"], "Article");
-    for (const field of HOWTO_ONLY_FIELDS) delete node[field];
-  }
   // The site is its brand, not a person named after it: a Person called
   // "Beat Maker" beside an Organization called "Beat Maker" is two entities
   // for one site. A real named author keeps its Person.
@@ -409,7 +397,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
           : null}
         <link rel="canonical" href={canonical} />
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
-        <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />
+        <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" : "noindex, follow"} />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
@@ -424,7 +412,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         <meta property="og:site_name" content={config.brandName} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
-        <meta property="og:type" content="website" />
+        <meta property="og:type" content={route.routeArchetype === "article_guide" ? "article" : "website"} />
         <meta property="og:url" content={canonical} />
         <meta property="og:locale" content={ogLocale} />
         {ogLocaleAlternates.map((value) => <meta key={value} property="og:locale:alternate" content={value} />)}

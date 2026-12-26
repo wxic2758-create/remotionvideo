@@ -1,0 +1,264 @@
+{
+  "title": "SaaS & App Promo Motion Video Templates: Practical Guide",
+  "description": "Learn how to structure high-converting 9:16 SaaS and app promo clips, choose deterministic motion templates, and ship launch visuals fast in your browser.",
+  "eyebrow": "SaaS & App Launch Playbook · Updated 2026-12-26",
+  "h1": "SaaS & App Promo Motion Video Templates: Practical Guide",
+  "heroText": "**Quick Answer:** The highest-performing short SaaS and app promo clips use **deterministic motion templates** — clean UI framing, readable ≤ 60-character headlines, and predictable 24–30 fps pacing — rather than noisy effects. Start with a 6-second 720×1280 portrait opener in [RemotionCreator](/) to validate your hook and visual hierarchy in 30 seconds before building longer multi-scene product tours.",
+  "ctas": [
+    {
+      "label": "Build a 6-Second Launch Opener",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Compare All Video Tools",
+      "href": "/compare/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "key-takeaways",
+      "title": "Key Takeaways for SaaS & App Launch Clips",
+      "body": "Software buyers scan muted feeds on mobile first. Clear visual hierarchy and exact UI legibility beat elaborate transitions.",
+      "items": [
+        {
+          "title": "Design for Muted Autoplay First",
+          "body": "Over 70% of feed impressions start muted. A silent 6-second portrait clip with a high-contrast gradient scrim and crisp headline communicates your release value even when sound is off."
+        },
+        {
+          "title": "Keep Headlines Under 60 Characters",
+          "body": "At 720×1280 vertical resolution with bold 62 px typography, titles under 60 characters stay within 2–3 tight lines above the bottom safe margin. Longer titles trigger readability warnings and cover product detail."
+        },
+        {
+          "title": "Use Subtle Motion (1.00× to 1.09× Zoom)",
+          "body": "A steady ~9% push-in across 6 seconds (144 frames at 24 fps) creates unmistakable motion in social feeds without blurring sharp UI screenshots or causing motion fatigue."
+        },
+        {
+          "title": "Match Template Complexity to Funnel Stage",
+          "body": "Use a zero-install browser opener for rapid launch announcements and A/B headline tests; graduate to full React/Remotion CLI templates when you need automated multi-scene changelog videos."
+        }
+      ]
+    },
+    {
+      "id": "format-blueprints",
+      "title": "Quantitative SaaS Promo Blueprint: 6s Opener vs 15s Teaser vs 30s Demo",
+      "body": "Choose the smallest video format that delivers your launch message clearly. Each tier below defines concrete aspect-ratio, frame, and copy budgets.",
+      "table": {
+        "caption": "Quantitative Framing & Copy Budgets for SaaS Promo Videos",
+        "lastCheckedAt": "2026-12-26",
+        "columns": [
+          "Format Tier",
+          "Duration & Frame Budget",
+          "Aspect & Resolution",
+          "Headline Copy Budget",
+          "Best Creation Tool"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Vertical Hook / Feature Card",
+              "6 seconds (144 frames @ 24 fps)",
+              "9:16 (720×1280)",
+              "1 headline, ≤ 60 chars (4–8 words)",
+              "RemotionCreator (instant browser MP4/WebM)"
+            ]
+          },
+          {
+            "cells": [
+              "Social Launch Teaser (X / Shorts / Reels)",
+              "15 seconds (360–450 frames @ 24–30 fps)",
+              "9:16 or 1:1 (1080×1920 / 1080×1080)",
+              "3 beats × 6–10 words per card",
+              "RemotionCreator opener + CapCut stitch or Remotion CLI"
+            ]
+          },
+          {
+            "cells": [
+              "Product Hunt / Landing Page Walkthrough",
+              "30–60 seconds (900–1800 frames @ 30 fps)",
+              "16:9 (1920×1080)",
+              "Problem → Live UI proof → CTA",
+              "Remotion CLI (code-driven) or Screen Studio / After Effects"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "template-comparison",
+      "title": "Choosing Your Promo Template Workflow",
+      "body": "Compare the three practical ways software teams build repeatable motion templates.",
+      "table": {
+        "caption": "SaaS Promo Template Workflows Compared",
+        "lastCheckedAt": "2026-12-26",
+        "columns": [
+          "Workflow",
+          "Iteration Speed",
+          "Brand Typography Fidelity",
+          "Honest Limitation"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Browser Preset Opener (RemotionCreator)",
+              "~30 seconds per variant",
+              "Deterministic canvas text + dark contrast scrim",
+              "Single 6s silent 9:16 scene; no custom TSX or audio track"
+            ]
+          },
+          {
+            "cells": [
+              "Programmatic React Templates (Remotion CLI)",
+              "Hours to build, seconds to batch-render",
+              "Exact web fonts, CSS tokens, and SVG/UI components",
+              "Requires Node.js, FFmpeg, Chromium, and developer ownership"
+            ]
+          },
+          {
+            "cells": [
+              "Timeline GUI Templates (CapCut / AE)",
+              "5–30 minutes per variant",
+              "Manual per-project styling; high creative range",
+              "Harder to automate from JSON/changelogs or version in Git"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "launch-steps",
+      "title": "5-Step Workflow: Ship a Clean Vertical SaaS Promo Opener",
+      "body": "Use this repeatable checklist before any release announcement, Product Hunt teaser, or changelog post.",
+      "steps": [
+        {
+          "title": "1. Capture a clean, high-contrast product visual",
+          "body": "Crop your app UI, mobile mockup, or hero visual with generous margin so the central interface stays inside a 9:16 vertical window without clipped controls."
+        },
+        {
+          "title": "2. Write a value-first headline under 60 characters",
+          "body": "Lead with the outcome rather than generic hype — for example, Ship Changelog Videos in 30 Seconds instead of Introducing Our Revolutionary Next-Gen Platform."
+        },
+        {
+          "title": "3. Preview framing and legibility in RemotionCreator",
+          "body": "Load your visual on [remotioncreator.com](/), enter your headline, and scrub all 6 seconds to confirm the dark bottom gradient keeps every word crisp."
+        },
+        {
+          "title": "4. Export locally without uploading pre-launch screenshots",
+          "body": "Click Make my video to encode a local 720×1280 MP4 or WebM file on your machine — keeping unreleased UI confidential."
+        },
+        {
+          "title": "5. Publish directly or stitch into a longer launch cut",
+          "body": "Post the 6-second loop directly as a muted vertical announcement card, or place it as the opening hook ahead of a screen recording in your video editor."
+        }
+      ]
+    },
+    {
+      "id": "related-reading",
+      "title": "Related Guides & Comparisons",
+      "body": "Need zero-install export details? Read [Generate a Browser MP4 Without Remotion CLI Setup](/guides/browser-remotion-mp4-no-install/). Deciding between programmatic motion and generative AI clips? Read [Code-Rendered Video vs AI Video](/guides/remotion-code-video-vs-ai-video/) or inspect the full [Compare Matrix](/compare/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use RemotionCreator for SaaS launch announcements on X, LinkedIn, or Shorts?",
+      "answer": "Yes. RemotionCreator exports a standard 720×1280 (9:16) 24 fps MP4 or WebM clip with no watermark, ready to post as a muted vertical launch card or use as an opening title hook."
+    },
+    {
+      "question": "How many words should a 6-second SaaS promo title have?",
+      "answer": "Aim for 4 to 8 words (under 60 characters). That keeps text to 2–3 crisp lines over the lower contrast gradient and ensures viewers can read the entire hook inside the first two seconds."
+    },
+    {
+      "question": "When should a SaaS team move from a browser preset to Remotion CLI?",
+      "answer": "Move to Remotion CLI when you need multi-scene React components, dynamic data injection (such as personalized user year-in-review videos), custom 16:9 layouts, or automated CI/CD video generation."
+    },
+    {
+      "question": "Are my unreleased SaaS screenshots kept private during video export?",
+      "answer": "Yes. RemotionCreator renders and encodes entirely inside your local browser memory — no image or exported clip is uploaded to a remote server."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "SaaS & App Promo Motion Video Templates: Practical Guide",
+        "description": "Learn how to structure high-converting 9:16 SaaS and app promo clips, choose deterministic motion templates, and ship launch visuals fast in your browser.",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "author": {
+          "@type": "Organization",
+          "name": "RemotionCreator",
+          "url": "https://remotioncreator.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "RemotionCreator",
+          "url": "https://remotioncreator.com/"
+        },
+        "mainEntityOfPage": "https://remotioncreator.com/guides/saas-app-promo-code-video-templates/"
+      },
+      {
+        "@type": "HowTo",
+        "name": "Create a 6-Second Vertical SaaS Promo Opener in Your Browser",
+        "description": "Build a muted-ready 720×1280 SaaS announcement video with crisp typography locally in your browser.",
+        "totalTime": "PT2M",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Capture a clean, high-contrast product visual",
+            "text": "Crop your app UI or hero image so the focal subject stays centered inside a 9:16 vertical frame."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Write a value-first headline under 60 characters",
+            "text": "Keep your announcement copy to 4–8 concrete words for 2-second muted readability."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Preview framing and legibility in RemotionCreator",
+            "text": "Load the visual on remotioncreator.com and scrub the 6-second preview to confirm typography contrast."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Export locally without uploading pre-launch screenshots",
+            "text": "Click Make my video to encode a local 720×1280 MP4 or WebM file on your device."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 5,
+            "name": "Publish directly or stitch into a longer launch cut",
+            "text": "Share the 6-second vertical card directly or place it as the intro hook ahead of a full walkthrough."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://remotioncreator.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://remotioncreator.com/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "SaaS & App Promo Motion Templates",
+            "item": "https://remotioncreator.com/guides/saas-app-promo-code-video-templates/"
+          }
+        ]
+      }
+    ]
+  }
+}

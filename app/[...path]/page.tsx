@@ -30,8 +30,10 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     // emits one. They must agree: a preview that leads with index,follow fails
     // tech-seo (QA reads the first tag) and can leak a preview into the index.
     robots: isPreviewDeployment()
-      ? { index: false, follow: false }
-      : { index: route?.index ?? true, follow: true },
+      ? "noindex, nofollow"
+      : (route?.index ?? true)
+        ? "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+        : "noindex, follow",
   };
 }
 

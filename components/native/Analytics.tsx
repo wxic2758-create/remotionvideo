@@ -6,7 +6,7 @@ export default function Analytics() {
   const script = `(function(){
     var path = location.pathname;
     if (location.origin !== 'https://remotioncreator.com' ||
-        !['/', '/privacy/', '/pricing/', '/terms/'].includes(path)) return;
+        !['/', '/privacy/', '/pricing/', '/terms/', '/compare/', '/guides/', '/guides/browser-remotion-mp4-no-install/', '/guides/saas-app-promo-code-video-templates/', '/guides/remotion-code-video-vs-ai-video/'].includes(path)) return;
 
     var frame, sent = false, pending = false;
     function choice() {

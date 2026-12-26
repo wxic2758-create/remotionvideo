@@ -1,0 +1,259 @@
+{
+  "title": "RemotionCreator vs Remotion CLI, Runway, CapCut & AE",
+  "description": "Compare RemotionCreator with Remotion CLI, Runway, CapCut, and After Effects across setup, code control, pricing, 9:16 export, and privacy to pick right.",
+  "eyebrow": "Independent Tool Comparison · Updated 2026-12-26",
+  "h1": "RemotionCreator vs Remotion CLI, Runway, CapCut & After Effects",
+  "heroText": "**RemotionCreator (remotioncreator.com, also branded as Remotionvideo)** is a free, zero-install browser video generator that turns a local photo and title into a 6-second 720×1280 (9:16) 24 fps MP4 or WebM clip directly on your device using Canvas and WebCodecs — no Node.js, FFmpeg, account, or file upload required. It is best for creators, marketers, and developers who need an instant, privacy-first vertical motion clip without provisioning a local Remotion React project or paying for cloud AI credits.",
+  "ctas": [
+    {
+      "label": "Open Free Browser Video Maker",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read Browser Video Guides",
+      "href": "/guides/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "quick-answer",
+      "title": "Quick Answer: Which Video Tool Fits Your Workflow?",
+      "body": "Pick the tool that matches your setup budget, control needs, and privacy requirements. RemotionCreator is independent of Remotion and solves the fastest path from one photo and title to a downloadable 9:16 clip.",
+      "items": [
+        {
+          "title": "Choose RemotionCreator (Browser)",
+          "body": "Best when you want a deterministic 6-second 720×1280 portrait clip in under 30 seconds with zero installation, zero account sign-up, and 100% local on-device rendering (photos never leave your browser)."
+        },
+        {
+          "title": "Choose Remotion CLI (React / TypeScript)",
+          "body": "Best when you are a developer building programmatic multi-scene videos in React/TSX, rendering data-driven batches in CI/CD or AWS Lambda, and already maintain a Node.js + FFmpeg + Chromium environment."
+        },
+        {
+          "title": "Choose Runway (Generative AI Video)",
+          "body": "Best when you need synthetic cinematic B-roll or imaginative text/image-to-video motion where exact typography legibility and frame-for-frame determinism are secondary."
+        },
+        {
+          "title": "Choose CapCut or After Effects",
+          "body": "Choose CapCut for fast multi-clip social timelines with captions, trending templates, and music. Choose Adobe After Effects for broadcast-grade bespoke motion graphics, VFX compositing, and custom keyframe animation."
+        }
+      ]
+    },
+    {
+      "id": "comparison-matrix",
+      "title": "Side-by-Side Comparison: Setup, Control, Pricing & Export",
+      "body": "This matrix compares the live capabilities of RemotionCreator (remotioncreator.com) against the four most common alternatives for short-form and programmatic motion video as of December 2026.",
+      "table": {
+        "caption": "RemotionCreator vs Remotion CLI, Runway, CapCut, and After Effects (2026)",
+        "lastCheckedAt": "2026-12-26",
+        "columns": [
+          "Criterion",
+          "RemotionCreator (Browser)",
+          "Remotion CLI (React)",
+          "Runway (AI Video)",
+          "CapCut (Editor)",
+          "After Effects (Desktop)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Setup & Environment",
+              "Zero install; runs in modern Chrome, Edge, or Safari",
+              "Local Node.js, npm, FFmpeg, and headless Chromium (~400–800 MB)",
+              "Web account + cloud GPU queue",
+              "Web account or desktop/mobile app install",
+              "Adobe Creative Cloud desktop install (several GB)"
+            ]
+          },
+          {
+            "cells": [
+              "Code & Layout Control",
+              "Deterministic preset (smooth 9:16 zoom + gradient title overlay); no custom TSX execution",
+              "Full React/TypeScript programmatic control over every frame",
+              "Prompt, image seed, and camera-motion sliders; stochastic output",
+              "GUI timeline tracks, stickers, auto-captions, and preset effects",
+              "Full keyframe timeline, expressions, plugins, and 3D compositing"
+            ]
+          },
+          {
+            "cells": [
+              "Pricing & Free Tier",
+              "$0 free scene (no account, no watermark); Pro $20/mo & Studio $25/mo coming soon",
+              "Free for individuals and teams up to 3 people; paid company license above",
+              "Limited free trial credits; paid plans from ~$15/month",
+              "Freemium with watermark/feature gates; Pro ~$10+/month",
+              "Paid Creative Cloud subscription (~$22.99/month single app)"
+            ]
+          },
+          {
+            "cells": [
+              "Output Specs & Renderer",
+              "720×1280 (9:16), 24 fps, 6s silent; local WebCodecs AVC MP4 or VP9/VP8 WebM (2.4 Mbps)",
+              "Arbitrary resolution, fps, audio, and duration via FFmpeg/Chromium",
+              "720p–4K cloud GPU diffusion render (typically 5–10s clips)",
+              "Up to 4K 60 fps local or cloud export with audio tracks",
+              "Up to 8K local or render-farm export via Adobe Media Encoder"
+            ]
+          },
+          {
+            "cells": [
+              "Privacy & File Handling",
+              "100% client-side in browser; photos, titles, and videos stay on device",
+              "100% local by default; optional cloud Lambda rendering",
+              "Uploads source images and prompts to cloud servers",
+              "Cloud sync and server-side AI features when enabled",
+              "Local project files with optional Creative Cloud sync"
+            ]
+          },
+          {
+            "cells": [
+              "Time to First Export",
+              "Under 30 seconds (no sign-up)",
+              "15–45 minutes initial project scaffold and render setup",
+              "1–3 minutes per generation plus prompt iteration",
+              "2–10 minutes after sign-in and timeline assembly",
+              "15–60+ minutes for template setup and rendering"
+            ]
+          },
+          {
+            "cells": [
+              "Primary Best-Fit Scenarios",
+              "Instant portrait invites, launch teasers, presentation openers, private local clips",
+              "Automated SaaS video pipelines, API-driven personalization, code-reviewed motion",
+              "Concept trailers, atmospheric B-roll, stylized visual transformations",
+              "Multi-clip Reels/TikToks/Shorts with voiceover, subtitles, and audio",
+              "Agency commercials, complex UI animation rigs, film titles and VFX"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "honest-boundaries",
+      "title": "Honest Boundaries: What RemotionCreator Does Not Do",
+      "body": "Clear scope boundaries help you avoid wasting time on the wrong tool. RemotionCreator (Remotionvideo) is an independent browser utility and is not affiliated with or endorsed by Remotion.",
+      "items": [
+        {
+          "title": "No Arbitrary React/Remotion Repository Execution",
+          "body": "RemotionCreator renders its built-in deterministic Canvas animation preset in the browser. It does not import external GitHub repositories, bundle npm packages, or compile custom React TSX compositions — use the official Remotion CLI for custom React code."
+        },
+        {
+          "title": "Fixed 6-Second Silent Portrait Format in the Free Scene",
+          "body": "The free scene exports a complete 6-second, 720×1280 (9:16), 24 fps silent video (144 frames) with one photo and title overlay. If you need multi-clip timelines, 16:9 widescreen layouts, or background music mixing, pair the exported clip with CapCut or an NLE."
+        },
+        {
+          "title": "Browser Codec Support Determines MP4 vs WebM",
+          "body": "Encoding runs locally through Mediabunny and WebCodecs. Modern Chrome, Edge, and Safari typically encode H.264 AVC MP4 directly; browsers without AVC encoder access automatically fall back to VP9 or VP8 WebM so export still succeeds locally."
+        }
+      ]
+    },
+    {
+      "id": "migration-path",
+      "title": "When to Start in RemotionCreator vs Graduate to Code",
+      "body": "Many teams use RemotionCreator for rapid zero-install validation and quick social openers before investing in a full local pipeline. Read our [zero-install browser MP4 guide](/guides/browser-remotion-mp4-no-install/), explore [SaaS promo motion templates](/guides/saas-app-promo-code-video-templates/), or compare [code-rendered video vs AI video](/guides/remotion-code-video-vs-ai-video/).",
+      "steps": [
+        {
+          "title": "Validate framing and headline copy in 30 seconds",
+          "body": "Open the [free browser video tool](/) on remotioncreator.com, drop in your JPEG, PNG, or WebP hero image, and test line wraps under 60 characters at 9:16."
+        },
+        {
+          "title": "Export a local MP4/WebM directly on your device",
+          "body": "Click Make my video to render all 144 frames locally at 24 fps and save the finished file with zero upload latency or watermarks."
+        },
+        {
+          "title": "Escalate only when your requirements outgrow a single scene",
+          "body": "Move to Remotion CLI when you need data-driven API rendering in React, Runway when you need generative B-roll, or CapCut/After Effects when you need multi-track audio and complex compositing."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is RemotionCreator the same product as the open-source Remotion CLI?",
+      "answer": "No. RemotionCreator (remotioncreator.com, also shown as Remotionvideo) is an independent, zero-install browser tool for making 6-second 720×1280 portrait photo videos locally. It is not affiliated with or endorsed by Remotion, and it does not execute custom React/TSX repositories."
+    },
+    {
+      "question": "When is RemotionCreator better than Remotion CLI?",
+      "answer": "RemotionCreator is better when you do not want to install Node.js, FFmpeg, or Chromium and simply need a clean, watermark-free 9:16 portrait motion clip from a photo and title in under 30 seconds."
+    },
+    {
+      "question": "Does RemotionCreator upload my photos or exported videos to a server?",
+      "answer": "No. All canvas rendering and MP4/WebM encoding happens 100% locally inside your web browser using HTML5 Canvas and Mediabunny WebCodecs. Your images, titles, and finished videos stay on your device."
+    },
+    {
+      "question": "Is RemotionCreator completely free to use?",
+      "answer": "Yes. The core portrait photo video scene is free ($0) with no account required and no watermark. Optional paid plans (Pro at $20/month with 3 animation scenes and Studio at $25/month with 6 animation scenes) are listed on the pricing page as coming soon."
+    },
+    {
+      "question": "How does RemotionCreator compare to Runway for product announcements?",
+      "answer": "RemotionCreator renders crisp, deterministic typography and preserves your exact product screenshot or photo without AI text distortion, at $0 cost and local speed. Runway is better for generating new cinematic scenes where exact UI text fidelity is not required."
+    },
+    {
+      "question": "What file format and resolution does RemotionCreator export?",
+      "answer": "RemotionCreator exports a 720×1280 vertical (9:16) silent video at 24 fps for 6 seconds (144 frames, 2.4 Mbps target bitrate) as an MP4 (H.264 AVC) when supported by your browser, or WebM (VP9/VP8) automatically otherwise."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "RemotionCreator vs Remotion CLI, Runway, CapCut & After Effects",
+        "description": "Compare RemotionCreator with Remotion CLI, Runway, CapCut, and After Effects across setup, code control, pricing, 9:16 export, and privacy to pick right.",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "author": {
+          "@type": "Organization",
+          "name": "RemotionCreator",
+          "url": "https://remotioncreator.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "RemotionCreator",
+          "url": "https://remotioncreator.com/"
+        },
+        "mainEntityOfPage": "https://remotioncreator.com/compare/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "RemotionCreator",
+        "alternateName": "Remotionvideo",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "url": "https://remotioncreator.com/",
+        "dateModified": "2026-12-26",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        "featureList": [
+          "Zero-install browser video generation with no Node.js or FFmpeg",
+          "720x1280 (9:16) 24 fps 6-second deterministic portrait photo animation",
+          "100% client-side local MP4 (AVC) and WebM (VP9/VP8) export via WebCodecs",
+          "Real-time scrubbable preview with synchronized title wrapping",
+          "No account required and no server upload for photos or videos"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://remotioncreator.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Compare",
+            "item": "https://remotioncreator.com/compare/"
+          }
+        ]
+      }
+    ]
+  }
+}

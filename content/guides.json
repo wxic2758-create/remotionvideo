@@ -1,0 +1,154 @@
+{
+  "title": "Browser Video & Remotion Guides — RemotionCreator Hub",
+  "description": "Practical guides to zero-install browser MP4 export, SaaS promo motion templates, and choosing between programmatic code video and AI video generators.",
+  "eyebrow": "Practical Guides Hub · Updated 2026-12-26",
+  "h1": "Browser Video & Remotion Guides",
+  "heroText": "Actionable, quantitative playbooks for shipping vertical MP4 clips directly in the browser, designing deterministic SaaS and app promo openers, and deciding when code-rendered video beats generative AI video. Every workflow links back to the free on-device video maker at [remotioncreator.com](/).",
+  "ctas": [
+    {
+      "label": "Launch Free Video Maker",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Compare Video Tools",
+      "href": "/compare/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "featured-guides",
+      "title": "Featured Practical Guides (2026)",
+      "body": "Each guide includes direct quantitative benchmarks, comparison tables, and step-by-step checklists you can run immediately.",
+      "items": [
+        {
+          "title": "1. Generate a Browser MP4 Video Without Remotion CLI Setup",
+          "body": "Skip installing Node.js, FFmpeg, and headless Chromium (~400–800 MB). Learn how client-side Canvas + WebCodecs rendering exports a 720×1280 24 fps MP4 or WebM clip in under 30 seconds with 100% local privacy. [Read the Zero-Install MP4 Guide](/guides/browser-remotion-mp4-no-install/)"
+        },
+        {
+          "title": "2. SaaS & App Promo Motion Video Templates: Practical Guide",
+          "body": "Master 9:16 safe-zone framing, headline budgets under 60 characters, and deterministic motion pacing for Product Hunt, X, and vertical launch teasers — plus when to graduate to custom React templates. [Read the SaaS Promo Templates Guide](/guides/saas-app-promo-code-video-templates/)"
+        },
+        {
+          "title": "3. Code-Rendered Video vs AI Video: When to Choose Which",
+          "body": "Quantitative 8-dimension breakdown of deterministic code/Canvas rendering versus generative AI models (Runway, Kling, Sora) across text fidelity, brand color accuracy, cost per clip, and hybrid workflows. [Read the Code Video vs AI Video Guide](/guides/remotion-code-video-vs-ai-video/)"
+        }
+      ]
+    },
+    {
+      "id": "guide-index-table",
+      "title": "Quick Guide Selector",
+      "body": "Use this table to jump straight to the right playbook based on your goal and tool stack.",
+      "table": {
+        "caption": "RemotionCreator Practical Guides Index (2026-12-26)",
+        "lastCheckedAt": "2026-12-26",
+        "columns": [
+          "Guide",
+          "Primary Intent",
+          "Key Metric Covered",
+          "Recommended Next Step"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "[Browser MP4 Without Local Setup](/guides/browser-remotion-mp4-no-install/)",
+              "Zero-install browser video export",
+              "0 MB install vs 400–800 MB CLI; 720×1280 @ 24 fps",
+              "Export a 6s clip on the [home tool](/)"
+            ]
+          },
+          {
+            "cells": [
+              "[SaaS & App Promo Motion Templates](/guides/saas-app-promo-code-video-templates/)",
+              "Launch clips & product teaser framing",
+              "6s / 15s / 30s pacing & ≤ 60-char headline rule",
+              "Test your launch photo on [remotioncreator.com](/)"
+            ]
+          },
+          {
+            "cells": [
+              "[Code-Rendered Video vs AI Video](/guides/remotion-code-video-vs-ai-video/)",
+              "Choosing deterministic vs generative video",
+              "100% text accuracy vs stochastic AI drift",
+              "Review full tool matrix on [Compare](/compare/)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "why-browser-rendering",
+      "title": "Why On-Device Deterministic Rendering Matters",
+      "body": "Browser WebCodecs and HTML5 Canvas let creators produce crisp typography, predictable zoom curves, and shareable MP4/WebM files with zero server round-trips. Unlike cloud AI video tools, your source photo and title never leave your machine, and the same input always produces the same clean result."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need coding experience to follow these guides?",
+      "answer": "No. Every guide starts with a zero-code browser workflow you can run immediately in RemotionCreator, and clearly marks when a developer-only tool like Remotion CLI becomes necessary."
+    },
+    {
+      "question": "Are the specs and benchmarks in these guides verified against the live tool?",
+      "answer": "Yes. All RemotionCreator specifications — including 720×1280 resolution, 24 fps (144 frames / 6 seconds), 2.4 Mbps bitrate, AVC MP4 / VP9 / VP8 WebM fallback, and local browser privacy — match the live tool running on remotioncreator.com."
+    },
+    {
+      "question": "Where can I compare RemotionCreator against Remotion CLI, Runway, CapCut, and After Effects?",
+      "answer": "See the dedicated [RemotionCreator Comparison Page](/compare/) for a side-by-side matrix covering setup footprint, code control, pricing transparency, output specs, and honest scope boundaries."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": "Browser Video & Remotion Guides — RemotionCreator Hub",
+        "description": "Practical guides to zero-install browser MP4 export, SaaS promo motion templates, and choosing between programmatic code video and AI video generators.",
+        "url": "https://remotioncreator.com/guides/",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26"
+      },
+      {
+        "@type": "ItemList",
+        "name": "RemotionCreator Practical Guides",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Generate a Browser MP4 Video Without Remotion CLI Setup",
+            "url": "https://remotioncreator.com/guides/browser-remotion-mp4-no-install/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "SaaS & App Promo Motion Video Templates: Practical Guide",
+            "url": "https://remotioncreator.com/guides/saas-app-promo-code-video-templates/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Code-Rendered Video vs AI Video: When to Choose Which",
+            "url": "https://remotioncreator.com/guides/remotion-code-video-vs-ai-video/"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://remotioncreator.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://remotioncreator.com/guides/"
+          }
+        ]
+      }
+    ]
+  }
+}

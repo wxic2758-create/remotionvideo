@@ -1,0 +1,291 @@
+{
+  "title": "Generate a Browser MP4 Video Without Remotion CLI Setup",
+  "description": "Step-by-step guide to creating a 720×1280 24 fps MP4 or WebM portrait video in your browser with zero Node.js, FFmpeg, or Remotion CLI installation.",
+  "eyebrow": "Zero-Install Browser Rendering Guide · Updated 2026-12-26",
+  "h1": "How to Generate a Portrait MP4 Video in Your Browser Without Local Remotion Setup",
+  "heroText": "**Quick Answer:** You can generate a clean 6-second 720×1280 (9:16) 24 fps MP4 or WebM video directly in Chrome, Edge, or Safari using [RemotionCreator](/) — with **0 MB of local dependencies** (no Node.js, npm, FFmpeg, or headless Chromium) and **zero server uploads**. All 144 frames are drawn on an HTML5 Canvas and encoded locally via WebCodecs in under 30 seconds.",
+  "ctas": [
+    {
+      "label": "Make a Free Browser MP4 Now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Compare Browser vs Remotion CLI",
+      "href": "/compare/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "key-takeaways",
+      "title": "Key Takeaways",
+      "body": "If your goal is a crisp vertical motion clip from one photo and headline rather than a custom React repository, browser-native WebCodecs encoding eliminates the entire local build toolchain.",
+      "items": [
+        {
+          "title": "Zero Toolchain Footprint",
+          "body": "Local Remotion CLI projects require Node.js, npm dependencies, FFmpeg, and a headless Chromium binary (~400–800 MB disk footprint and 15–45 minutes of initial setup). RemotionCreator runs immediately in a browser tab with 0 MB local installation."
+        },
+        {
+          "title": "Exact Deterministic Output Specs",
+          "body": "Every free clip exports at 720×1280 pixels (9:16 portrait), 24 fps, 144 total frames (6.0 seconds), 2.4 Mbps target video bitrate, silent track, using the exact same canvas draw pipeline for scrubbable preview and final export."
+        },
+        {
+          "title": "Automatic Codec Selection (MP4 First, WebM Fallback)",
+          "body": "Mediabunny checks browser WebCodecs support in order: H.264 AVC (.mp4), then VP9 (.webm), then VP8 (.webm). You always get a real playable file whose extension matches the container."
+        },
+        {
+          "title": "100% On-Device Privacy",
+          "body": "Photos, titles, and finished video blobs remain strictly in browser memory on your device — ideal for unreleased product screenshots, private event invites, and internal presentations."
+        }
+      ]
+    },
+    {
+      "id": "setup-comparison",
+      "title": "Browser Rendering vs Local Remotion CLI Setup (Quantitative Comparison)",
+      "body": "Before spinning up a local repository, check whether your video actually needs custom React/TypeScript components or if a zero-install browser export finishes the job faster.",
+      "table": {
+        "caption": "Zero-Install Browser Export vs Local Remotion CLI Render Pipeline",
+        "lastCheckedAt": "2026-12-26",
+        "columns": [
+          "Dimension",
+          "RemotionCreator (Browser)",
+          "Local Remotion CLI Project"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Required Software",
+              "Modern web browser only (Chrome, Edge, Safari)",
+              "Node.js 18+, npm/pnpm, FFmpeg, Chromium binary"
+            ]
+          },
+          {
+            "cells": [
+              "Disk Footprint",
+              "0 MB installation",
+              "~400–800 MB (node_modules + browser + FFmpeg)"
+            ]
+          },
+          {
+            "cells": [
+              "Time to First MP4",
+              "Under 30 seconds",
+              "15–45 minutes (scaffold, layout, test render)"
+            ]
+          },
+          {
+            "cells": [
+              "Output Specification",
+              "720×1280, 24 fps, 6s silent, 2.4 Mbps MP4/WebM",
+              "Custom resolution, fps, duration, and audio tracks"
+            ]
+          },
+          {
+            "cells": [
+              "Custom TSX / Data Feeds",
+              "Not supported (fixed preset scene)",
+              "Full React/TypeScript code and JSON/API data binding"
+            ]
+          },
+          {
+            "cells": [
+              "Cost & Account",
+              "$0 free scene, no account required",
+              "Free for individuals/≤3-person teams; paid company license"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "step-by-step",
+      "title": "5-Step Checklist: Export a Browser MP4 in Under 30 Seconds",
+      "body": "Follow these exact steps on [remotioncreator.com](/) to go from a local photo to a verified, share-ready portrait video.",
+      "steps": [
+        {
+          "title": "1. Open the free browser video maker",
+          "body": "Visit [remotioncreator.com](/) in a recent version of Chrome, Edge, or Safari. A public-domain sample loads immediately so you can verify smooth playback before selecting your own file."
+        },
+        {
+          "title": "2. Choose a readable local JPEG, PNG, or WebP photo",
+          "body": "Click Replace photo and select a sharp image (typically 1–8 MB) whose focal subject stays centered inside a tall 9:16 crop with breathing room near the bottom third for text."
+        },
+        {
+          "title": "3. Enter a concise headline under 60 characters",
+          "body": "Type your copy into the Video title field. Keep titles under 60 characters (roughly 4–8 words) so they wrap cleanly over the lower dark scrim without crowding the main subject."
+        },
+        {
+          "title": "4. Scrub the 6-second timeline preview",
+          "body": "Press Play or drag the timeline slider from 0s to 6s. Because preview and export share the same 720×1280 canvas draw function, what you see at every frame is what exports."
+        },
+        {
+          "title": "5. Export locally and verify playback",
+          "body": "Select Make my video, wait a few seconds while all 144 frames encode locally (you can cancel anytime), then click Save video to download my-video.mp4 (or .webm) and play it back in your target app."
+        }
+      ]
+    },
+    {
+      "id": "codec-compatibility",
+      "title": "Browser Encoder Support & Troubleshooting",
+      "body": "Because encoding happens inside your browser via WebCodecs, container selection follows your device's hardware and software encoders.",
+      "table": {
+        "caption": "Expected Local Export Format by Browser Engine",
+        "lastCheckedAt": "2026-12-26",
+        "columns": [
+          "Browser",
+          "Primary Container",
+          "Codec Used",
+          "Troubleshooting Tip"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Chrome / Chromium (Desktop & Android)",
+              ".mp4 (H.264 AVC)",
+              "avc (fallback: vp9/vp8 WebM)",
+              "Keep hardware acceleration enabled for fastest 24 fps encoding"
+            ]
+          },
+          {
+            "cells": [
+              "Microsoft Edge",
+              ".mp4 (H.264 AVC)",
+              "avc (fallback: vp9/vp8 WebM)",
+              "Update to latest release if encoder reports unsupported"
+            ]
+          },
+          {
+            "cells": [
+              "Safari (macOS & iOS recent)",
+              ".mp4 (H.264 AVC)",
+              "avc",
+              "Use JPEG/PNG/WebP rather than HEIC for instant decode"
+            ]
+          },
+          {
+            "cells": [
+              "Older or restricted browsers",
+              ".webm or unsupported notice",
+              "vp9 / vp8",
+              "Switch to a recent Chrome, Edge, or Safari build for MP4 output"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "next-guides",
+      "title": "Continue Reading",
+      "body": "Now that your zero-install export pipeline is working, explore how to design [SaaS & App Promo Motion Templates](/guides/saas-app-promo-code-video-templates/), read our analysis of [Code-Rendered Video vs AI Video](/guides/remotion-code-video-vs-ai-video/), or review the full [tool comparison matrix](/compare/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I generate an MP4 video in my browser without installing FFmpeg?",
+      "answer": "Yes. RemotionCreator uses Mediabunny and the browser's built-in WebCodecs API to mux H.264 AVC frames directly into an MP4 file in memory — no FFmpeg download, WASM binary wait, or local CLI setup is needed."
+    },
+    {
+      "question": "Why did my browser download a .webm file instead of .mp4?",
+      "answer": "If your browser or operating system does not expose an H.264 AVC encoder through WebCodecs, RemotionCreator automatically falls back to VP9 or VP8 and sets the file extension to .webm so the export still completes cleanly. Opening the tool in recent Chrome, Edge, or Safari typically produces an .mp4 file."
+    },
+    {
+      "question": "Does editing the title during export change the video being rendered?",
+      "answer": "No. The selected photo and title are snapshotted when export starts, so any edits you make afterward apply cleanly to your next clip."
+    },
+    {
+      "question": "Can I import a local Remotion TSX project into RemotionCreator?",
+      "answer": "No. RemotionCreator is an independent browser tool built for fast preset-based photo motion clips and does not import or run custom Remotion React codebases."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Generate a Portrait MP4 Video in Your Browser Without Local Remotion Setup",
+        "description": "Step-by-step guide to creating a 720×1280 24 fps MP4 or WebM portrait video in your browser with zero Node.js, FFmpeg, or Remotion CLI installation.",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "author": {
+          "@type": "Organization",
+          "name": "RemotionCreator",
+          "url": "https://remotioncreator.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "RemotionCreator",
+          "url": "https://remotioncreator.com/"
+        },
+        "mainEntityOfPage": "https://remotioncreator.com/guides/browser-remotion-mp4-no-install/"
+      },
+      {
+        "@type": "HowTo",
+        "name": "Generate a Portrait MP4 Video in Your Browser Without Local Setup",
+        "description": "Create and download a 6-second 720×1280 24 fps MP4 or WebM portrait clip entirely in your browser using RemotionCreator.",
+        "totalTime": "PT1M",
+        "tool": [
+          {
+            "@type": "HowToTool",
+            "name": "RemotionCreator (remotioncreator.com)"
+          }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Open the free browser video maker",
+            "text": "Visit remotioncreator.com in a recent version of Chrome, Edge, or Safari."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Choose a local JPEG, PNG, or WebP photo",
+            "text": "Click Replace photo and select a clear image whose subject centers well inside a 9:16 portrait crop."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Enter a concise headline under 60 characters",
+            "text": "Type your title into the Video title field and verify clean line wrapping over the bottom contrast scrim."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Scrub the 6-second timeline preview",
+            "text": "Press Play or scrub from 0s to 6s to confirm subject framing and text legibility."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 5,
+            "name": "Export locally and verify playback",
+            "text": "Click Make my video to render 144 frames at 24 fps locally, then click Save video to download the MP4 or WebM file."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://remotioncreator.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://remotioncreator.com/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Browser MP4 Without Local Setup",
+            "item": "https://remotioncreator.com/guides/browser-remotion-mp4-no-install/"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "title": "Code-Rendered Video vs AI Video: When to Choose Which",
+  "description": "Quantitative comparison of deterministic code-rendered video (Remotion, browser Canvas/WebCodecs) vs generative AI video (Runway, Kling, Sora) by task.",
+  "eyebrow": "Decision Framework · Updated 2026-12-26",
+  "h1": "Code-Rendered Video vs Generative AI Video: When to Choose Each",
+  "heroText": "**Quick Answer:** Choose **deterministic code-rendered video** (browser Canvas/WebCodecs like [RemotionCreator](/) or React-based Remotion CLI) whenever exact spelling, crisp product screenshots, brand consistency, zero hallucination, and $0 local rendering matter. Choose **generative AI video** (Runway, Kling, Seedance, Sora) when you need synthetic live-action B-roll, imagined environments, or organic camera movement that cannot be filmed or drawn programmatically.",
+  "ctas": [
+    {
+      "label": "Try Deterministic Browser Rendering",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See Full Tool Comparison",
+      "href": "/compare/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "key-takeaways",
+      "title": "Key Takeaways",
+      "body": "Code rendering and AI video generation solve fundamentally different halves of video production. Picking the right engine saves hours of re-rolls and prevents garbled UI text.",
+      "items": [
+        {
+          "title": "100% Deterministic Typography & UI Fidelity",
+          "body": "Code-rendered pipelines draw vector fonts and exact source pixels on every frame. A headline like Park Picnic • Sat 2 PM or a SaaS pricing table renders with 100% character accuracy and zero morphing."
+        },
+        {
+          "title": "Zero Per-Clip Token Cost & Instant Local Privacy",
+          "body": "Client-side rendering in RemotionCreator costs $0 per export, finishes 144 frames in seconds, and keeps source photos on your device. Cloud AI video typically costs $0.10–$2.00+ per clip and requires uploading source assets."
+        },
+        {
+          "title": "Where Generative AI Wins Clearly",
+          "body": "AI video models excel at synthesizing realistic water, lighting, actors, cinematic camera pans, and conceptual scenes that would otherwise require a physical camera crew or 3D studio."
+        },
+        {
+          "title": "The Hybrid Pattern Works Best for Campaigns",
+          "body": "Generate a single clean key visual or still frame with AI (or photography), then animate and title it deterministically in code/Canvas so text and framing remain rock-solid."
+        }
+      ]
+    },
+    {
+      "id": "quantitative-comparison",
+      "title": "8-Dimension Comparison: Code-Rendered Video vs Generative AI Video",
+      "body": "Use these concrete engineering and production criteria to decide which rendering paradigm fits your project.",
+      "table": {
+        "caption": "Code-Rendered Video (Remotion / Browser Canvas) vs Generative AI Video (2026)",
+        "lastCheckedAt": "2026-12-26",
+        "columns": [
+          "Criterion",
+          "Code-Rendered (Browser Canvas / Remotion)",
+          "Generative AI Video (Runway / Kling / Sora)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Text & Number Accuracy",
+              "100% exact spelling and layout on every frame",
+              "Variable; small UI text and numbers can warp or drift"
+            ]
+          },
+          {
+            "cells": [
+              "Frame Reproducibility",
+              "100% deterministic — same inputs yield identical frames",
+              "Stochastic — changing a prompt regenerates the whole shot"
+            ]
+          },
+          {
+            "cells": [
+              "Brand Color & Safe-Zone Lock",
+              "Exact hex colors, pixel margins, and aspect ratios",
+              "Approximate; requires post-crop or color correction"
+            ]
+          },
+          {
+            "cells": [
+              "Marginal Cost per Export",
+              "$0 locally (RemotionCreator / local Remotion CLI)",
+              "Credit-based (~$0.10–$2.00+ per 5–10s generation)"
+            ]
+          },
+          {
+            "cells": [
+              "Generation Latency",
+              "~5–20 seconds locally (no cloud queue)",
+              "30–180+ seconds per take, plus re-rolls"
+            ]
+          },
+          {
+            "cells": [
+              "Source Asset Privacy",
+              "100% local on-device (RemotionCreator)",
+              "Uploaded to third-party cloud inference servers"
+            ]
+          },
+          {
+            "cells": [
+              "Organic / Cinematic Motion",
+              "Geometric transforms, opacity, SVG/DOM/Canvas motion",
+              "Realistic physics, lighting shifts, characters, camera rigs"
+            ]
+          },
+          {
+            "cells": [
+              "Ideal Use Cases",
+              "Event invites, SaaS UI cards, data charts, batch templates",
+              "Story trailers, atmospheric B-roll, concept art in motion"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "decision-checklist",
+      "title": "4-Step Decision Checklist & Hybrid Workflow",
+      "body": "Run through these four questions before starting your next short video.",
+      "steps": [
+        {
+          "title": "1. Check whether exact text or UI accuracy is mandatory",
+          "body": "If the clip displays dates, prices, brand names, or software interfaces, commit to deterministic rendering so text never mutates mid-frame."
+        },
+        {
+          "title": "2. Separate background imagery from typography overlays",
+          "body": "Even if you use an AI image generator to create an evocative still background, keep the text layer out of the diffusion model and render typography deterministically."
+        },
+        {
+          "title": "3. Prototype the vertical card locally in RemotionCreator",
+          "body": "Drop your photograph or generated still into [remotioncreator.com](/), add your title, verify the 6-second 720×1280 zoom preview, and export an instant local MP4 or WebM."
+        },
+        {
+          "title": "4. Reserve cloud AI video for pure B-roll shots",
+          "body": "Spend AI generation credits only on shots requiring complex synthetic motion, and overlay clean titles afterward rather than prompting text directly inside AI video."
+        }
+      ]
+    },
+    {
+      "id": "explore-more",
+      "title": "Explore Related Guides",
+      "body": "Ready to export locally with zero setup? Follow our [Browser MP4 Without Local Setup Guide](/guides/browser-remotion-mp4-no-install/), review [SaaS & App Promo Motion Templates](/guides/saas-app-promo-code-video-templates/), or compare every major tool on our [Compare Page](/compare/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does generative AI video struggle with software UI and titles?",
+      "answer": "Diffusion and autoregressive video models predict pixels statistically across frames rather than laying out glyphs from a font engine, which causes small text, dates, and UI icons to shimmer or misspell. Deterministic Canvas and React renderers draw exact typography on every frame."
+    },
+    {
+      "question": "Can I combine an AI-generated still image with RemotionCreator?",
+      "answer": "Yes. That hybrid workflow is fast and reliable: generate a clean JPEG, PNG, or WebP still image, then animate it with a smooth 9:16 push-in and exact title overlay locally on remotioncreator.com."
+    },
+    {
+      "question": "Is browser code rendering free compared to AI video subscriptions?",
+      "answer": "Yes. RemotionCreator's free portrait scene costs $0 with no account or credit meter, and open-source Remotion CLI is free for individuals and teams of up to 3 people — whereas most generative AI video platforms charge per-second or per-generation credits."
+    },
+    {
+      "question": "Does RemotionCreator use generative AI to alter my photo?",
+      "answer": "No. RemotionCreator preserves your exact source photo pixels and applies a deterministic 24 fps zoom animation plus a readable gradient title overlay entirely in your browser."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Code-Rendered Video vs Generative AI Video: When to Choose Each",
+        "description": "Quantitative comparison of deterministic code-rendered video (Remotion, browser Canvas/WebCodecs) vs generative AI video (Runway, Kling, Sora) by task.",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "author": {
+          "@type": "Organization",
+          "name": "RemotionCreator",
+          "url": "https://remotioncreator.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "RemotionCreator",
+          "url": "https://remotioncreator.com/"
+        },
+        "mainEntityOfPage": "https://remotioncreator.com/guides/remotion-code-video-vs-ai-video/"
+      },
+      {
+        "@type": "HowTo",
+        "name": "Choose Between Code-Rendered Video and Generative AI Video",
+        "description": "A 4-step decision workflow to pick deterministic code/Canvas rendering versus generative AI video and combine them cleanly.",
+        "totalTime": "PT2M",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Check whether exact text or UI accuracy is mandatory",
+            "text": "Commit to deterministic rendering whenever dates, prices, brand names, or software interfaces must remain 100% legible."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Separate background imagery from typography overlays",
+            "text": "Keep typography out of diffusion models and render headlines deterministically on top of your still image."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Prototype the vertical card locally in RemotionCreator",
+            "text": "Load your photo or AI still on remotioncreator.com, add your title, verify the 6-second 720×1280 preview, and export locally."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Reserve cloud AI video for pure B-roll shots",
+            "text": "Use AI video credits only for complex synthetic motion where exact text rendering is not required."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://remotioncreator.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://remotioncreator.com/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Code-Rendered Video vs AI Video",
+            "item": "https://remotioncreator.com/guides/remotion-code-video-vs-ai-video/"
+          }
+        ]
+      }
+    ]
+  }
+}

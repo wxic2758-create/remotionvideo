@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Remotionvideo — Free Short Video Maker",
-      "description": "Make a free short video with Remotionvideo: replace a photo and title, preview the animation and download it in your browser.",
+      "title": "RemotionCreator — Free Online Short Photo Video Maker",
+      "description": "Create, preview, and download a 6-second 720×1280 portrait photo video in your browser with RemotionCreator. Free, zero-install, local MP4/WebM export.",
       "index": true,
       "canonical": "/",
       "navLabel": "Video tool",
@@ -42,7 +42,97 @@
       "copyContractRef": "copy:d84fb7844aa3feb42bf5773275fb30977ec0bb2f7f2fc61516ad68b6f223c958",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-20"
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/compare/",
+      "contentKey": "compare",
+      "title": "RemotionCreator vs Remotion CLI, Runway, CapCut & AE",
+      "description": "Compare RemotionCreator with Remotion CLI, Runway, CapCut, and After Effects across setup, code control, pricing, 9:16 export, and privacy to pick right.",
+      "index": true,
+      "canonical": "/compare/",
+      "navLabel": "Compare",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/compare/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/guides/",
+      "contentKey": "guides",
+      "title": "Browser Video & Remotion Guides — RemotionCreator Hub",
+      "description": "Practical guides to zero-install browser MP4 export, SaaS promo motion templates, and choosing between programmatic code video and AI video generators.",
+      "index": true,
+      "canonical": "/guides/",
+      "navLabel": "Guides",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/guides/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/guides/browser-remotion-mp4-no-install/",
+      "contentKey": "guide-browser-mp4",
+      "title": "Generate a Browser MP4 Video Without Remotion CLI Setup",
+      "description": "Step-by-step guide to creating a 720×1280 24 fps MP4 or WebM portrait video in your browser with zero Node.js, FFmpeg, or Remotion CLI installation.",
+      "index": true,
+      "canonical": "/guides/browser-remotion-mp4-no-install/",
+      "navLabel": "Browser MP4 Guide",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/guides/browser-remotion-mp4-no-install/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/guides/saas-app-promo-code-video-templates/",
+      "contentKey": "guide-saas-promo",
+      "title": "SaaS & App Promo Motion Video Templates: Practical Guide",
+      "description": "Learn how to structure high-converting 9:16 SaaS and app promo clips, choose deterministic motion templates, and ship launch visuals fast in your browser.",
+      "index": true,
+      "canonical": "/guides/saas-app-promo-code-video-templates/",
+      "navLabel": "SaaS Promo Templates",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/guides/saas-app-promo-code-video-templates/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/guides/remotion-code-video-vs-ai-video/",
+      "contentKey": "guide-code-vs-ai",
+      "title": "Code-Rendered Video vs AI Video: When to Choose Which",
+      "description": "Quantitative comparison of deterministic code-rendered video (Remotion, browser Canvas/WebCodecs) vs generative AI video (Runway, Kling, Sora) by task.",
+      "index": true,
+      "canonical": "/guides/remotion-code-video-vs-ai-video/",
+      "navLabel": "Code Video vs AI Video",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/guides/remotion-code-video-vs-ai-video/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-26"
     },
     {
       "path": "/privacy/",
@@ -159,6 +249,14 @@
     {
       "label": "Video tool",
       "href": "/"
+    },
+    {
+      "label": "Compare",
+      "href": "/compare/"
+    },
+    {
+      "label": "Guides",
+      "href": "/guides/"
     },
     {
       "label": "Pricing",
@@ -638,8 +736,33 @@
           "href": "/"
         },
         {
+          "label": "Compare tools",
+          "href": "/compare/"
+        },
+        {
           "label": "Pricing",
           "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "All guides",
+          "href": "/guides/"
+        },
+        {
+          "label": "Browser MP4 without CLI",
+          "href": "/guides/browser-remotion-mp4-no-install/"
+        },
+        {
+          "label": "SaaS promo templates",
+          "href": "/guides/saas-app-promo-code-video-templates/"
+        },
+        {
+          "label": "Code video vs AI video",
+          "href": "/guides/remotion-code-video-vs-ai-video/"
         }
       ]
     },

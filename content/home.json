@@ -1,6 +1,6 @@
 {
-  "title": "Remotionvideo — Free Short Video Maker",
-  "description": "Make a free short video with Remotionvideo: replace a photo and title, preview the animation and download it in your browser.",
+  "title": "RemotionCreator — Free Online Short Photo Video Maker",
+  "description": "Create, preview, and download a 6-second 720×1280 portrait photo video in your browser with RemotionCreator. Free, zero-install, local MP4/WebM export.",
   "h1": "Remotionvideo: Make a short video",
   "heroText": "Make a free portrait video without installing a project. Replace a photo and title, check the preview and download the finished clip. No account is needed for the free scene.",
   "ctas": [
@@ -112,12 +112,98 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "@id": "https://remotioncreator.com/#organization",
+        "name": "RemotionCreator",
+        "alternateName": "Remotionvideo",
+        "url": "https://remotioncreator.com/",
+        "logo": "https://remotioncreator.com/brand/logo.svg"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://remotioncreator.com/#website",
+        "name": "RemotionCreator",
+        "alternateName": "Remotionvideo",
+        "description": "Make, preview and download a short portrait photo video in your browser with zero installation.",
+        "url": "https://remotioncreator.com/",
+        "publisher": {
+          "@id": "https://remotioncreator.com/#organization"
+        }
+      },
+      {
         "@type": "SoftwareApplication",
-        "name": "Remotionvideo",
+        "@id": "https://remotioncreator.com/#software",
+        "name": "RemotionCreator",
+        "alternateName": "Remotionvideo",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web browser",
-        "description": "Make, preview and download a short photo video in your browser.",
-        "url": "https://site.example/"
+        "browserRequirements": "Requires a modern browser with HTML5 Canvas and WebCodecs (Chrome, Edge, or Safari).",
+        "softwareVersion": "1.0",
+        "description": "Make, preview and download a free 6-second 720×1280 portrait photo video in your browser with zero installation and 100% local on-device MP4/WebM export.",
+        "url": "https://remotioncreator.com/",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-26",
+        "publisher": {
+          "@id": "https://remotioncreator.com/#organization"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        "featureList": [
+          "Zero-install browser video maker requiring no Node.js, FFmpeg, or local project",
+          "720×1280 (9:16) 24 fps 6-second deterministic portrait photo animation",
+          "100% client-side local encoding to MP4 (H.264 AVC) or WebM (VP9/VP8) via WebCodecs",
+          "Real-time scrubbable preview synchronized with the export canvas pipeline",
+          "No account required and no server upload for photos, titles, or exported videos"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://remotioncreator.com/#howto",
+        "name": "How to make a free short portrait video in your browser",
+        "description": "Turn a local photo and title into a 6-second 720×1280 24 fps MP4 or WebM clip directly on your device using RemotionCreator.",
+        "totalTime": "PT1M",
+        "tool": [
+          {
+            "@type": "HowToTool",
+            "name": "RemotionCreator (remotioncreator.com)"
+          }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Bring a photo",
+            "text": "Pick a clear JPEG, PNG, or WebP from your local files whose subject centers cleanly inside a 9:16 portrait crop with room below for the title."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Write a title",
+            "text": "Enter a concise Video title (ideally under 60 characters) and check how it wraps against the photo."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Check the composition and export",
+            "text": "Press Play to verify framing and title legibility throughout the zoom, then select Make my video and Save video to download the finished clip."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://remotioncreator.com/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://remotioncreator.com/"
+          }
+        ]
       },
       {
         "@type": "FAQPage",
