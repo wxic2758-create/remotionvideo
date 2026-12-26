@@ -20,7 +20,7 @@ binding = "CF_VERSION_METADATA"
 
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-89539e69-204-remotionvideo.shipsite-preview.dev"
-SHIPSITE_PROJECT_ID = "prj_89539e69-204"
+SHIPSITE_PROJECT_ID = "prj_0c658688ff999941549b3b32"
 SHIPSITE_ENVIRONMENT = "production"
 
 [env.preview]
@@ -41,10 +41,14 @@ binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-89539e69-204-remotionvideo.shipsite-preview.dev"
-SHIPSITE_PROJECT_ID = "prj_89539e69-204"
+SHIPSITE_PROJECT_ID = "prj_0c658688ff999941549b3b32"
 SHIPSITE_ENVIRONMENT = "preview"
 
 [env.production]
+routes = [
+  { pattern = "remotioncreator.com", custom_domain = true },
+  { pattern = "www.remotioncreator.com", custom_domain = true },
+]
 name = "shipsite-site-prj-89539e69-204-remotionvideo"
 workers_dev = true
 
@@ -61,8 +65,8 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-89539e69-204-remotionvideo.shipsite-preview.dev"
-SHIPSITE_PROJECT_ID = "prj_89539e69-204"
+NEXT_PUBLIC_SITE_URL = "https://remotioncreator.com"
+SHIPSITE_PROJECT_ID = "prj_0c658688ff999941549b3b32"
 SHIPSITE_ENVIRONMENT = "production"
 
 [env.preview.triggers]
@@ -70,3 +74,8 @@ crons = ["17 3 * * *"]
 
 [env.production.triggers]
 crons = ["17 3 * * *"]
+
+[[env.production.d1_databases]]
+binding = "EVENT_DB"
+database_name = "shipsite-prj-89539e69-204-remotionvideo-production"
+database_id = "a48f3324-db95-4da0-9e08-c4f1e12025da"

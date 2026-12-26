@@ -23,15 +23,15 @@
       "items": [
         {
           "title": "Bring a photo",
-          "body": "Use a readable JPEG, PNG or WebP from your local files. Pick an image whose subject remains recognizable when cropped to a tall frame."
+          "body": "For a picnic invite, pick a clear JPEG, PNG or WebP of a basket on a blanket. Center the basket in a 9:16 crop with room below for the title."
         },
         {
           "title": "Write a title",
-          "body": "Add your own words and check their line breaks against the image. If the title is long, a readability warning can help you decide what to change; it does not prevent export."
+          "body": "Enter Park Picnic • Sat 2 PM as the Video title and check how it wraps against the photo. If a longer title shows a readability warning, you can shorten it or export it as written."
         },
         {
           "title": "Check the composition",
-          "body": "Watch the video preview from beginning to end. Look at the edges for important details that might fall outside the portrait crop and make sure the title remains legible."
+          "body": "Press Play and check that the basket stays in frame and the title is readable throughout the zoom. Select Make my video and then Save video to download the invitation."
         }
       ]
     },

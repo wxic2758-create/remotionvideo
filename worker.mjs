@@ -1,3 +1,5 @@
+import { clarityDocument } from './lib/clarity-document.mjs';
+import { events as recordConversion } from './backend/conversion.mjs';
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -113,14 +115,35 @@ export function cacheControlFor(pathname, status) {
 import { api } from './backend/routes.mjs';
 import { purge } from './backend/contact.mjs';
 
+import { ga4Frame } from './lib/ga4-permission.mjs';
+
 export default {
   async scheduled(_event, env) {
     if (env.DB) await purge(env.DB);
   },
   async fetch(request, env) {
+    if (new URL(request.url).pathname === '/api/ga4-view') return ga4Frame(request, env);
+    if (new URL(request.url).pathname === '/api/_site/events') return recordConversion(request,env);
+    // Redirect www and legacy hosts to the canonical custom domain on browser
+    // GET/HEAD requests, keeping path and query without redirecting API writes.
+    const incoming = new URL(request.url);
+    const redirectHosts = new Set([
+      'www.remotioncreator.com',
+      'remotionvideo.pages.dev',
+      'shipsite-site-prj-89539e69-204-remotionvideo.wxic2758.workers.dev',
+    ]);
+    if (env.SHIPSITE_ENVIRONMENT === 'production' &&
+        env.NEXT_PUBLIC_SITE_URL === 'https://remotioncreator.com' &&
+        redirectHosts.has(incoming.hostname.toLowerCase()) &&
+        (request.method === 'GET' || request.method === 'HEAD') &&
+        !incoming.pathname.startsWith('/api/')) {
+      return Response.redirect(env.NEXT_PUBLIC_SITE_URL + incoming.pathname + incoming.search, 301);
+    }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const url = new URL(request.url);
+    const clarity = clarityDocument(request, url);
+    if (clarity) return clarity;
     const response = url.pathname.startsWith('/api/') ? await api(request, env, url) : await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

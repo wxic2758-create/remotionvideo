@@ -2,7 +2,7 @@
   "title": "Remotionvideo",
   "description": "Make, preview and download a short photo video in your browser.",
   "brandName": "Remotionvideo",
-  "domain": "remotionvideo.shipsite-preview.dev",
+  "domain": "remotioncreator.com",
   "language": "en",
   "locales": [],
   "routes": [
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:d84fb7844aa3feb42bf5773275fb30977ec0bb2f7f2fc61516ad68b6f223c958",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/privacy/",
@@ -669,5 +669,10 @@
       "google_sign_in",
       "payment_platform"
     ]
-  }
+  },
+  "attribution": false,
+  "analyticsTags": {
+    "ga4": "G-H4H0S2CB1S"
+  },
+  "googleSiteVerification": "uFkyyfcWEOfxKN6R3IIU23r3pWF0aWPM7CG9z4HmE9g"
 }

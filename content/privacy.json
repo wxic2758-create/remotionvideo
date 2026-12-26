@@ -17,8 +17,13 @@
     },
     {
       "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "title": "Analytics and cookies",
+      "body": "We count visits and tool actions in aggregate without cookies or visitor IDs. Google Analytics counts eligible public page visits by default where prior consent is not required. You can change your choice below, and we save it on this device. Google receives page views and basic browser information from a measurement frame. Google may set analytics cookies. We exclude the contact page and pages opened with query parameters. We keep advertising features off. You can turn Google Analytics off here at any time. We honor Do Not Track and Global Privacy Control for both kinds of measurement."
+    },
+    {
+      "id": "session-replay",
+      "title": "Microsoft Clarity session replay",
+      "body": "Microsoft Clarity uses native masking to measure interactions across pages and the video editor. Uploaded photos, title text and video outputs are masked. Use the optional analytics controls above to change your choice. Do Not Track and Global Privacy Control keep replay off."
     },
     {
       "id": "non-affiliation",
@@ -35,6 +40,6 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy Policy",
-    "dateModified": "2026-12-07"
+    "dateModified": "2026-12-17"
   }
 }

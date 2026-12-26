@@ -244,3 +244,15 @@ if (sharp) {
   }
 }
 await writeFile(SHARE_CARDS_PATH, `${JSON.stringify(shareCards, null, 2)}\n`);
+
+// The 720 x 1280 maker only zooms into the centre. Retain a margin on
+// either side and the full source height for the image resampling filter.
+if (sharp) {
+  const sample = sharp(join(IMAGES_ROOT, "earthrise.jpg"));
+  const { width, height } = await sample.metadata();
+  const left = Math.max(0, Math.floor((width - height * 720 / 1280) / 2) - 22);
+  await mkdir(join(IMAGES_ROOT, DERIVED_DIR), { recursive: true });
+  await sample.extract({ left, top: 0, width: width - 2 * left, height })
+    .webp({ lossless: true, effort: 5 })
+    .toFile(join(IMAGES_ROOT, DERIVED_DIR, "earthrise.portrait.webp"));
+}
